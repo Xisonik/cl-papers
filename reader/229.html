@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Learning to reinforcement learn</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css"><main><nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r229">Все работы</a>　/　229</b><a href="../reviews/229-learning-to-reinforcement-learn.md">Markdown</a><a href="228.html">← Назад</a><a href="230.html">Далее →</a></nav><h1>Learning to reinforcement learn</h1>
+<p>Jane X Wang, Zeb Kurth-Nelson, Dhruva Tirumala, Hubert Soyer, Joel Z Leibo, Remi Munos и соавт. · arXiv 2016 · <a href="https://arxiv.org/abs/1611.05763">arXiv 1611.05763</a> · <a href="https://arxiv.org/pdf/1611.05763">Полный текст</a></p>
+<p><strong>Meta-RL · Learning to reinforcement learn</strong> · Память и скрытая задача</p>
+<h2>Проблема</h2>
+<p>Награда за одно действие иногда сообщает ценность другого. Независимые оценки теряют такую информацию.</p>
+<h2>Главная идея</h2>
+<p>Научить рекуррентного агента использовать статистические связи, повторяющиеся между задачами.</p>
+<h2>Как устроен подход</h2>
+<p>Внешнее обучение подбирает веса на множестве серий. Внутри серии предыдущие действия и награды меняют активность сети. Сравнение независимых и зависимых рычагов показывает, какие предположения о мире закрепились в поведении.</p>
+<div class="flow"><div class="step">Зависимости в задачах</div>↓<div class="step">Рекуррентное обучение</div>↓<div class="step">Быстрый вывод по наградам</div></div>
+<h2>Формулы и обозначения</h2>
+<p>Запись для разбора метода в упрощённых обозначениях.</p>
+<div class="formula"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">p_2=1-p_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<p><strong>Учебный пример.</strong> В иллюстративном бандите после оценки p₁=0,2 второй рычаг имеет шанс успеха 0,8. Если рычаги независимы, такой вывод делать нельзя. Поэтому одна история требует разных действий в разных семействах.</p>
+<h2>Результаты и вывод</h2>
+<p><strong>Связанные и независимые бандиты.</strong> В семи экспериментах авторы показывают специализацию быстрого обучения под структуру задач. На с. 6 сравнивается накопленное сожаление в двух типах бандитов.</p>
+<p><strong>Ограничение.</strong> Усвоенная зависимость становится источником систематической ошибки при переходе к другим правилам.</p>
+<h2>Пояснения к понятиям</h2>
+<details><summary>Как устроено испытание</summary>
+
+<p>Одно испытание включает несколько эпизодов с общей скрытой задачей. Возврат в начальную точку не обязательно сбрасывает память. PEARL позволяет выбрать гипотезу о задаче, VariBAD передаёт политике оценку неопределённости, а рекуррентный агент может хранить неявное правило выбора.</p>
+</details>
+
+<h2>Материалы первоисточника</h2>
+<details><summary>Страница 4 из 17 · открыть изображение</summary>
+
+<p><a href="https://arxiv.org/pdf/1611.05763#page=4">Перейти к странице 4 в PDF</a></p>
+<p><a href="../reviews/source/229-004.jpg" target="_blank"><img loading="lazy" src="../reviews/source/229-004.jpg" alt="Страница 4 работы Learning to reinforcement learn"></a></p>
+</details>
+
+<p><strong>Сопоставить методы</strong> · <a href="../reader/228.html">228 · RL²</a> · <a href="../reader/234.html">234 · VariBAD</a> · <a href="../reader/243.html">243 · MetaBFM</a> · <a href="../reader/53.html">53 · Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables</a> · <a href="../reader/57.html">57 · Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning</a></p>
+<p><a href="../RL-2026.html">Карта направлений</a> · <a href="../index.html#r229">Все работы</a></p>
+<nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r229">Все работы</a>　/　229</b><a href="../reviews/229-learning-to-reinforcement-learn.md">Markdown</a><a href="228.html">← Назад</a><a href="230.html">Далее →</a></nav></main></html>

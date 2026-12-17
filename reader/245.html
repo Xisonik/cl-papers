@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alchemy: A benchmark and analysis toolkit for meta-reinforcement learning agents</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css"><main><nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r245">Все работы</a>　/　245</b><a href="../reviews/245-alchemy-a-benchmark-and-analysis-toolkit-for-meta-reinfo.md">Markdown</a><a href="244.html">← Назад</a><a href="246.html">Далее →</a></nav><h1>Alchemy: A benchmark and analysis toolkit for meta-reinforcement learning agents</h1>
+<p>Jane X. Wang, Michael King, Nicolas Porcel, Zeb Kurth-Nelson, Tina Zhu, Charlie Deck и соавт. · NeurIPS 2021 · <a href="https://arxiv.org/abs/2102.02926">arXiv 2102.02926</a> · <a href="https://arxiv.org/pdf/2102.02926">Полный текст</a> · <a href="https://github.com/deepmind/dm_alchemy">Код</a></p>
+<p><strong>Meta-RL · Alchemy</strong> · Обобщение на новые правила</p>
+<h2>Проблема</h2>
+<p>Агент может запомнить удачные последовательности действий без понимания скрытых закономерностей задачи.</p>
+<h2>Главная идея</h2>
+<p>Менять скрытые правила между испытаниями и проверять, использует ли агент промежуточные эксперименты.</p>
+<h2>Как устроен подход</h2>
+<p>В мире Alchemy зелья меняют свойства камней. Эффект определяется скрытой системой правил. Агенту выгодно тратить часть ресурсов на диагностические действия и переносить выводы на последующие попытки с той же системой.</p>
+<div class="flow"><div class="step">Проба с объектом</div>↓<div class="step">Вывод о скрытом правиле</div>↓<div class="step">Использование на новых объектах</div></div>
+<h2>Формулы и обозначения</h2>
+<p>Запись для разбора метода в упрощённых обозначениях.</p>
+<div class="formula"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>c</mi><mo>∣</mo><mi>e</mi><mo stretchy="false">)</mo><mo>∝</mo><mi>p</mi><mo stretchy="false">(</mo><mi>e</mi><mo>∣</mo><mi>c</mi><mo stretchy="false">)</mo><mi>p</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(c\mid e)\propto p(e\mid c)p(c)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">e</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span><span class="mord mathnormal">p</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span></span></div>
+<p><strong>Учебный пример.</strong> Если из восьми равновероятных детерминированных правил четыре противоречат наблюдению, остаются четыре с вероятностью 1/4. Вторая проба полезнее, если разделяет оставшиеся варианты.</p>
+<h2>Результаты и вывод</h2>
+<p><strong>Скрытые правила преобразования объектов.</strong> Авторы проанализировали двух сильных агентов и обнаружили конкретные сбои вывода структуры. Среда снабжена инструментами анализа траекторий, позволяющими различить эти ошибки.</p>
+<p><strong>Ограничение.</strong> Итоговый счёт смешивает вывод правил, планирование и зрительное восприятие. Для локализации причины требуется сопоставление со структурированным представлением.</p>
+<h2>Пояснения к понятиям</h2>
+<details><summary>Как отложить действительно новую задачу</summary>
+
+<p>Новый случайный старт в знакомом мире проверяет устойчивость исполнения. Неизвестная комбинация известных правил проверяет композицию. Новая физическая закономерность требует более широкого переноса. Результаты для этих разбиений следует приводить раздельно.</p>
+</details>
+
+<h2>Материалы первоисточника</h2>
+<details><summary>Страница 3 из 24 · открыть изображение</summary>
+
+<p><a href="https://arxiv.org/pdf/2102.02926#page=3">Перейти к странице 3 в PDF</a></p>
+<p><a href="../reviews/source/245-003.jpg" target="_blank"><img loading="lazy" src="../reviews/source/245-003.jpg" alt="Страница 3 работы Alchemy"></a></p>
+</details>
+
+<p><strong>Сопоставить методы</strong> · <a href="../reader/238.html">238 · AdA</a> · <a href="../reader/240.html">240 · XLand-MiniGrid</a> · <a href="../reader/57.html">57 · Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning</a></p>
+<p><a href="../RL-2026.html">Карта направлений</a> · <a href="../index.html#r245">Все работы</a></p>
+<nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r245">Все работы</a>　/　245</b><a href="../reviews/245-alchemy-a-benchmark-and-analysis-toolkit-for-meta-reinfo.md">Markdown</a><a href="244.html">← Назад</a><a href="246.html">Далее →</a></nav></main></html>

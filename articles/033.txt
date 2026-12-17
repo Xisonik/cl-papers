@@ -1,0 +1,4 @@
+Adaptive Sensor Fusion-Enhanced Deep Reinforcement Learning for Fault-Tolerant Autonomous Control
+https://doi.org/10.1109/ACCESS.2026.3691649
+
+This study presents a deep reinforcement learning–based control architecture with an adaptive sensor fusion module for complex, sensor-driven autonomous systems. The agent, trained in simulation using PPO with domain randomization, learns robust policies from multi-modal inputs (LiDAR, IMU, camera). Rigorous evaluation (10 random seeds) against PID and MPC baselines under nominal and fault-injection scenarios demonstrates statistically significant improvements in tracking accuracy, rise time, and fault recovery. The adaptive fusion mechanism, formally defined using residual-based attention, reduces RMSE by 56% and enables recovery from sensor faults in 0.9s. Results validate the feasibility of DRL in safety-critical, real-time embedded environments.

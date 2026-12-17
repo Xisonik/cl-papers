@@ -1,0 +1,20 @@
+Artificial nerve systems for use in bio-interactive prostheses
+https://www.nature.com/articles/s44287-025-00197-z?error=cookies_not_supported&code=b4754fc2-0190-40a0-9bbb-5f833f348386
+
+Abstract
+
+Artificial nerves aim to replicate the functioning of the biological nervous system and are expected to lead to important advances in bio-interactive prosthetics. Population ageing is expected to increase the number of patients with neurological deficits or disorders worldwide and to drive increasing global demand for effective prosthetic solutions. Most current bio-interactive prostheses use traditional complementary metal–oxide–semiconductor digital computing and are primarily focused on the restoration or rehabilitation of physiological functions from an electronics perspective. These devices often place little emphasis on neurological compatibility. By contrast, artificial nerve systems consisting of neuromorphic devices offer a promising and neurologically compatible method to either bypass damaged biological nerves or act as an interface between biological nerves and a prosthesis. Artificial nerves are designed to restore lost sensory and motor functions in a similar way to biological nerves by providing biologically plausible and simplified signal processing. Moreover, artificial nerves provide power-efficient control of prostheses and improve users’ interactions with their environment. This Review explores the achievements and limitations of conventional bio-interactive prostheses and describes advances in artificial nerve systems that aim to increase functionality through the seamless integration and neuromorphic processing of biological signals.
+
+Key points
+
+Conventional bio-interactive prostheses that rely on bulky external computing architectures and complex algorithms have high power use and operational latency; their low biological plausibility mandates extensive user training.
+
+Artificial nerve systems based on neuromorphic hardware and principles of synaptic plasticity replace conventional computing with event-driven signal processing and analogue memory properties that reduce both complexity and power consumption.
+
+Artificial nerves convert stimuli into neural spikes and mimic afferent and/or efferent pathways to provide natural sensory feedback and smooth muscle control without extensive digital processing.
+
+Near-sensor and in-sensor neuromorphic processing are essential to reduce the data transfer load and enable real-time filtering and feature extraction for accurate decoding of motor intent and sensory pattern recognition.
+
+Artificial nerves that use closed-loop feedback and biocompatible signalling enable naturalistic bidirectional communication by dynamically adjusting motor outputs based on multimodal sensory inputs and the user’s real-time physiological state.
+
+Flexible, stretchable materials and biocompatible encapsulants ensure long-term stable performance and allow on-skin or implantable artificial nerves to integrate seamlessly, reduce mechanical strain and enhance user comfort in daily life.

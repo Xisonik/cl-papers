@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lifelong Policy Gradient Learning of Factored Policies for Faster Training Without Forgetting</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css"><main><nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r213">Все работы</a>　/　213</b><a href="../reviews/213-lifelong-policy-gradient-learning-of-factored-policies-f.md">Markdown</a><a href="212.html">← Назад</a><a href="214.html">Далее →</a></nav><h1>Lifelong Policy Gradient Learning of Factored Policies for Faster Training Without Forgetting</h1>
+<p>Jorge A. Mendez, Boyu Wang, Eric Eaton · NeurIPS 2020 · <a href="https://arxiv.org/abs/2007.07011">arXiv 2007.07011</a> · <a href="https://arxiv.org/pdf/2007.07011">Полный текст</a></p>
+<p><strong>Continual RL · LPG-FTW</strong> · Постановка и перенос</p>
+<h2>Проблема</h2>
+<p>Полное копирование весов переносит и полезный навык, и специфичные для прежнего тела ошибки.</p>
+<h2>Главная идея</h2>
+<p>Представить параметры политики через общий словарь и компактные коэффициенты конкретной задачи.</p>
+<h2>Как устроен подход</h2>
+<p>Градиент возврата изменяет коэффициенты текущей задачи. После её освоения локальная аппроксимация качества помогает обновить общий базис с учётом прошлых решений. Новая задача получает доступ к этому базису уже в процессе обучения.</p>
+<div class="flow"><div class="step">Базис навыков</div>↓<div class="step">Подстройка коэффициентов</div>↓<div class="step">Обновление общего базиса</div></div>
+<h2>Формулы и обозначения</h2>
+<p>Запись для разбора метода в упрощённых обозначениях.</p>
+<div class="formula"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>θ</mi><mi>i</mi></msub><mo>=</mo><mi>L</mi><msub><mi>s</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\theta_i=L s_i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">L</span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<p><strong>Учебный пример.</strong> Столбцы L — направления в пространстве параметров. Для столбцов (1,0) и (1,2) при коэффициентах (2,1) получаем θ=(3,2). Изменение второго коэффициента до 0 даёт (2,0).</p>
+<h2>Результаты и вывод</h2>
+<p><strong>HalfCheetah, Hopper, Walker2D.</strong> Авторы сравнили обучение при изменениях гравитации и частей тела в MuJoCo. На исследованных сериях ускорился перенос и удалось избежать катастрофического забывания. Кривые на с. 7.</p>
+<p><strong>Ограничение.</strong> При возвращении к задаче нужны её коэффициенты. Выбор правильной задачи по неизвестному потоку остаётся отдельной проблемой.</p>
+<h2>Пояснения к понятиям</h2>
+<details><summary>В каких условиях старое знание помогает</summary>
+
+<p>Одна и та же смена награды допускает два протокола. В первом агент сразу получает описание новой цели и может пересчитать ценности. Во втором он узнаёт цель только по наградам. Выигрыш первого агента нельзя приписать лучшему исследованию. Для оценки переноса нужен контроль с обучением с нуля при том же бюджете.</p>
+</details>
+
+<h2>Материалы первоисточника</h2>
+<details><summary>Страница 7 из 19 · открыть изображение</summary>
+
+<p><a href="https://arxiv.org/pdf/2007.07011#page=7">Перейти к странице 7 в PDF</a></p>
+<p><a href="../reviews/source/213-007.jpg" target="_blank"><img loading="lazy" src="../reviews/source/213-007.jpg" alt="Страница 7 работы LPG-FTW"></a></p>
+</details>
+
+<p><strong>Сопоставить методы</strong> · <a href="../reader/209.html">209 · Таксономия CRL</a> · <a href="../reader/210.html">210 · Successor Features и GPI</a> · <a href="../reader/225.html">225 · RestartQ-UCB</a> · <a href="../reader/52.html">52 · A Survey of Continual Reinforcement Learning</a> · <a href="../reader/188.html">188 · A Definition of Continual Reinforcement Learning</a> · <a href="../reader/63.html">63 · Disentangling Transfer in Continual Reinforcement Learning</a> · <a href="../reader/64.html">64 · Prevalence of Negative Transfer in Continual Reinforcement Learning: Analyses and a Simple Baseline</a></p>
+<p><a href="../RL-2026.html">Карта направлений</a> · <a href="../index.html#r213">Все работы</a></p>
+<nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r213">Все работы</a>　/　213</b><a href="../reviews/213-lifelong-policy-gradient-learning-of-factored-policies-f.md">Markdown</a><a href="212.html">← Назад</a><a href="214.html">Далее →</a></nav></main></html>

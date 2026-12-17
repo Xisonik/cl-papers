@@ -1,0 +1,10 @@
+# Excel lock while the workbook is open
+~$*
+
+# Snapshot of this same folder, about 1.7 GB
+Robotics-RL-collection.zip
+
+# Obsidian session state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/

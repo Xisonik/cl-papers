@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maintaining Plasticity in Deep Continual Learning</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css"><main><nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r219">Все работы</a>　/　219</b><a href="../reviews/219-maintaining-plasticity-in-deep-continual-learning.md">Markdown</a><a href="218.html">← Назад</a><a href="220.html">Далее →</a></nav><h1>Maintaining Plasticity in Deep Continual Learning</h1>
+<p>Shibhansh Dohare, J. Fernando Hernandez-Garcia, Parash Rahman, A. Rupam Mahmood, Richard S. Sutton · arXiv 2023 · <a href="https://arxiv.org/abs/2306.13812">arXiv 2306.13812</a> · <a href="https://arxiv.org/pdf/2306.13812">Полный текст</a></p>
+<p><strong>Continual RL · Continual Backprop</strong> · Пластичность</p>
+<h2>Проблема</h2>
+<p>Низкая ошибка на текущей задаче не гарантирует, что после многих обновлений сеть сможет освоить следующую.</p>
+<h2>Главная идея</h2>
+<p>Поддерживать приток новых признаков, заменяя малую долю наименее полезных зрелых нейронов.</p>
+<h2>Как устроен подход</h2>
+<p>Алгоритм ведёт скользящие оценки полезности и возраста. Новые признаки получают время на развитие. Среди зрелых выбирают слабые, переинициализируют входы и обнуляют выходные связи. Процедура работает во время обучения без полного сброса сети.</p>
+<div class="flow"><div class="step">Возраст и полезность</div>↓<div class="step">Отбор зрелых признаков</div>↓<div class="step">Постепенное обновление</div></div>
+<h2>Формулы и обозначения</h2>
+<p>Запись для разбора метода в упрощённых обозначениях.</p>
+<div class="formula"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>m</mi><mi>t</mi></msub><mo>=</mo><mi>ρ</mi><msub><mi>N</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">m_t=\rho N_{\mathrm{eligible}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">ρ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">eligible</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<p><strong>Учебный пример.</strong> Это ожидаемый объём замены. При 500 зрелых единицах и ρ=0,001 на шаг приходится 0,5 единицы, то есть примерно одна замена за два шага при накоплении дробной части.</p>
+<h2>Результаты и вывод</h2>
+<p><strong>Последовательная классификация и Slippery Ant.</strong> В длинных сериях задач авторы показывают сохранение пластичности. На с. 38 начинается отдельная проверка в RL со сменой трения у Ant.</p>
+<p><strong>Ограничение.</strong> Основной массив экспериментов относится к обучению с учителем. Сохранение обучаемости и сохранение старой политики требуют разных проверок.</p>
+<h2>Пояснения к понятиям</h2>
+<details><summary>Забывание и потеря пластичности</summary>
+
+<p>Сохранность оценивают возвратом к прежней задаче без дообучения. Для пластичности сравнивают скорость освоения новой задачи с агентом той же архитектуры со свежими весами. Идеально замороженная политика может ничего не забывать и при этом перестать осваивать новое.</p>
+</details>
+
+<h2>Материалы первоисточника</h2>
+<details><summary>Страница 6 из 44 · открыть изображение</summary>
+
+<p><a href="https://arxiv.org/pdf/2306.13812#page=6">Перейти к странице 6 в PDF</a></p>
+<p><a href="../reviews/source/219-006.jpg" target="_blank"><img loading="lazy" src="../reviews/source/219-006.jpg" alt="Страница 6 работы Continual Backprop"></a></p>
+</details>
+
+<p><strong>Сопоставить методы</strong> · <a href="../reader/217.html">217 · ReDo</a> · <a href="../reader/218.html">218 · CReLU в continual RL</a> · <a href="../reader/221.html">221 · CPR</a> · <a href="../reader/90.html">90 · Spectral Collapse Drives Loss of Plasticity in Deep Continual Learning</a> · <a href="../reader/200.html">200 · Maintaining Plasticity in Continual Learning via Regenerative Regularization</a> · <a href="../reader/204.html">204 · Parseval Regularization for Continual Reinforcement Learning</a> · <a href="../reader/205.html">205 · Preserving Plasticity in Continual Learning via Dynamical Isometry</a> · <a href="../reader/206.html">206 · Mitigating Plasticity Loss in Continual Reinforcement Learning by Reducing Churn</a></p>
+<p><a href="../RL-2026.html">Карта направлений</a> · <a href="../index.html#r219">Все работы</a></p>
+<nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r219">Все работы</a>　/　219</b><a href="../reviews/219-maintaining-plasticity-in-deep-continual-learning.md">Markdown</a><a href="218.html">← Назад</a><a href="220.html">Далее →</a></nav></main></html>

@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Loss of Plasticity in Continual Deep Reinforcement Learning</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css"><main><nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r218">Все работы</a>　/　218</b><a href="../reviews/218-loss-of-plasticity-in-continual-deep-reinforcement-learn.md">Markdown</a><a href="217.html">← Назад</a><a href="219.html">Далее →</a></nav><h1>Loss of Plasticity in Continual Deep Reinforcement Learning</h1>
+<p>Zaheer Abbas, Rosie Zhao, Joseph Modayil, Adam White, Marlos C. Machado · arXiv 2023 · <a href="https://arxiv.org/abs/2303.07507">arXiv 2303.07507</a> · <a href="https://arxiv.org/pdf/2303.07507">Полный текст</a></p>
+<p><strong>Continual RL · CReLU в continual RL</strong> · Пластичность</p>
+<h2>Проблема</h2>
+<p>При повторном появлении игры агент со временем всё хуже осваивает её заново.</p>
+<h2>Главная идея</h2>
+<p>Отследить прохождение градиента и сохранить сигналы для обоих знаков входа.</p>
+<h2>Как устроен подход</h2>
+<p>Обычный ReLU на отрицательной стороне обнуляет и выход, и локальную производную. CReLU помещает положительную и отрицательную части в разные каналы. Для ненулевого входа хотя бы один путь остаётся активным.</p>
+<div class="flow"><div class="step">Вход слоя</div>↓<div class="step">Два знаковых канала</div>↓<div class="step">Обратное распространение градиента</div></div>
+<h2>Формулы и обозначения</h2>
+<p>Запись для разбора метода в упрощённых обозначениях.</p>
+<div class="formula"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x)=(\max(0,x),\max(0,-x))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mop">max</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord mathnormal">x</span><span class="mclose">))</span></span></span></span></span></div>
+<p><strong>Учебный пример.</strong> Для x=−3 получается (0,3). Производная второго канала равна −1. Если следующие веса равны нулю, одного открытого пути всё же недостаточно для полезного обновления.</p>
+<h2>Результаты и вывод</h2>
+<p><strong>Rainbow на Atari.</strong> На последовательностях игр и режимов Atari авторы связывают снижение обучаемости с разрежением активаций. В длительных запусках до двух миллиардов взаимодействий исследуется эффект CReLU.</p>
+<p><strong>Ограничение.</strong> При сохранении числа входных каналов размер выхода удваивается. Сравнение архитектур требует учёта числа параметров.</p>
+<h2>Пояснения к понятиям</h2>
+<details><summary>Забывание и потеря пластичности</summary>
+
+<p>Сохранность оценивают возвратом к прежней задаче без дообучения. Для пластичности сравнивают скорость освоения новой задачи с агентом той же архитектуры со свежими весами. Идеально замороженная политика может ничего не забывать и при этом перестать осваивать новое.</p>
+</details>
+
+<h2>Материалы первоисточника</h2>
+<details><summary>Страница 2 из 17 · открыть изображение</summary>
+
+<p><a href="https://arxiv.org/pdf/2303.07507#page=2">Перейти к странице 2 в PDF</a></p>
+<p><a href="../reviews/source/218-002.jpg" target="_blank"><img loading="lazy" src="../reviews/source/218-002.jpg" alt="Страница 2 работы CReLU в continual RL"></a></p>
+</details>
+
+<p><strong>Сопоставить методы</strong> · <a href="../reader/217.html">217 · ReDo</a> · <a href="../reader/219.html">219 · Continual Backprop</a> · <a href="../reader/221.html">221 · CPR</a> · <a href="../reader/90.html">90 · Spectral Collapse Drives Loss of Plasticity in Deep Continual Learning</a> · <a href="../reader/200.html">200 · Maintaining Plasticity in Continual Learning via Regenerative Regularization</a> · <a href="../reader/204.html">204 · Parseval Regularization for Continual Reinforcement Learning</a> · <a href="../reader/205.html">205 · Preserving Plasticity in Continual Learning via Dynamical Isometry</a> · <a href="../reader/206.html">206 · Mitigating Plasticity Loss in Continual Reinforcement Learning by Reducing Churn</a></p>
+<p><a href="../RL-2026.html">Карта направлений</a> · <a href="../index.html#r218">Все работы</a></p>
+<nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r218">Все работы</a>　/　218</b><a href="../reviews/218-loss-of-plasticity-in-continual-deep-reinforcement-learn.md">Markdown</a><a href="217.html">← Назад</a><a href="219.html">Далее →</a></nav></main></html>

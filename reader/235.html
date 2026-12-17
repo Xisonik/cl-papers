@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Decoupling Exploration and Exploitation for Meta-Reinforcement Learning without Sacrifices</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css"><main><nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r235">Все работы</a>　/　235</b><a href="../reviews/235-decoupling-exploration-and-exploitation-for-meta-reinfor.md">Markdown</a><a href="234.html">← Назад</a><a href="236.html">Далее →</a></nav><h1>Decoupling Exploration and Exploitation for Meta-Reinforcement Learning without Sacrifices</h1>
+<p>Evan Zheran Liu, Aditi Raghunathan, Percy Liang, Chelsea Finn · ICML 2021 · <a href="https://arxiv.org/abs/2008.02790">arXiv 2008.02790</a> · <a href="https://arxiv.org/pdf/2008.02790">Полный текст</a></p>
+<p><strong>Meta-RL · DREAM</strong> · Исследование при адаптации</p>
+<h2>Проблема</h2>
+<p>Если исполнитель пока не умеет использовать подсказку, разведчик не получает стимула её добывать.</p>
+<h2>Главная идея</h2>
+<p>Во время обучения выделить информацию, необходимую исполнителю, и отдельно научить разведчика её восстанавливать.</p>
+<h2>Как устроен подход</h2>
+<p>Идентификатор задачи позволяет обучить сжатый код для исполнения. Ограничение пропускной способности отбрасывает лишние детали. Поисковая политика получает сигнал за траектории, из которых можно восстановить этот код. При проверке он выводится из опыта.</p>
+<div class="flow"><div class="step">Описание задачи</div>↓<div class="step">Сжатый код для исполнения</div>↓<div class="step">Разведка для восстановления кода</div></div>
+<h2>Формулы и обозначения</h2>
+<p>Запись для разбора метода в упрощённых обозначениях.</p>
+<div class="formula"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo stretchy="false">(</mo><mi>Z</mi><mo separator="true">;</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo><mo>−</mo><mi>H</mi><mo stretchy="false">(</mo><mi>Z</mi><mo>∣</mo><mi>τ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I(Z;\tau)=H(Z)-H(Z\mid\tau)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07153em;">Z</span><span class="mpunct">;</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07153em;">Z</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07153em;">Z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mclose">)</span></span></span></span></span></div>
+<p><strong>Учебный пример.</strong> Если важен выбор из четырёх равновероятных комнат, исходная неопределённость равна 2 битам. Подсказка, оставляющая две комнаты, даёт 1 бит. Сведения о цвете стен могут быть бесполезны.</p>
+<h2>Результаты и вывод</h2>
+<p><strong>Навигация по трёхмерным сценам.</strong> DREAM улучшил результаты на задачах с разреженной наградой, включая визуальную навигацию. Механизм сжатия описан на с. 2.</p>
+<p><strong>Ограничение.</strong> Важна доступность информации о задаче при обучении. Слишком узкий код может удалить редкое, но существенное различие.</p>
+<h2>Пояснения к понятиям</h2>
+<details><summary>Цена диагностического действия</summary>
+
+<p>Если проба стоит один балл и даёт по два дополнительных балла в трёх оставшихся эпизодах, её суммарная ценность равна пяти. На последнем шаге такая же проба убыточна. Заявление об эффективности зависит от того, включены ли расходы на пробу в итоговый показатель.</p>
+</details>
+
+<h2>Материалы первоисточника</h2>
+<details><summary>Страница 3 из 20 · открыть изображение</summary>
+
+<p><a href="https://arxiv.org/pdf/2008.02790#page=3">Перейти к странице 3 в PDF</a></p>
+<p><a href="../reviews/source/235-003.jpg" target="_blank"><img loading="lazy" src="../reviews/source/235-003.jpg" alt="Страница 3 работы DREAM"></a></p>
+</details>
+
+<p><strong>Сопоставить методы</strong> · <a href="../reader/231.html">231 · MAESN</a> · <a href="../reader/232.html">232 · E-MAML и E-RL²</a> · <a href="../reader/53.html">53 · Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables</a></p>
+<p><a href="../RL-2026.html">Карта направлений</a> · <a href="../index.html#r235">Все работы</a></p>
+<nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r235">Все работы</a>　/　235</b><a href="../reviews/235-decoupling-exploration-and-exploitation-for-meta-reinfor.md">Markdown</a><a href="234.html">← Назад</a><a href="236.html">Далее →</a></nav></main></html>

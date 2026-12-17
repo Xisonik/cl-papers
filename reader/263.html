@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>First return, then explore</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css"><main><nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r263">Все работы</a>　/　263</b><a href="../reviews/263-first-return-then-explore.md">Markdown</a><a href="262.html">← Назад</a><a href="264.html">Далее →</a></nav><h1>First return, then explore</h1>
+<p>Adrien Ecoffet, Joost Huizinga, Joel Lehman, Kenneth O. Stanley, Jeff Clune · Nature 2021 · <a href="https://arxiv.org/abs/2004.12919">arXiv 2004.12919</a> · <a href="https://arxiv.org/pdf/2004.12919">Полный текст</a></p>
+<p><strong>Exploration · Go-Explore</strong> · Согласованный поиск</p>
+<h2>Проблема</h2>
+<p>После редкого открытия агент часто не способен снова достичь интересного участка и продолжить поиск.</p>
+<h2>Главная идея</h2>
+<p>Хранить архив достижимых состояний, возвращаться к перспективному и только затем исследовать дальше.</p>
+<h2>Как устроен подход</h2>
+<p>Наблюдения объединяют в ячейки. Для ячейки сохраняют способ возврата и качество траектории. Поиск расширяет границы архива. В одном варианте используется восстановление симулятора и последующее обучение устойчивой политики, в другом возврат выполняет целевая политика.</p>
+<div class="flow"><div class="step">Архив</div>↓<div class="step">Возврат к выбранной ячейке</div>↓<div class="step">Расширение области поиска</div></div>
+<h2>Формулы и обозначения</h2>
+<p>Запись для разбора метода в упрощённых обозначениях.</p>
+<div class="formula"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo>∩</mo><mi>B</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>∣</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(A\cap B)=P(A)P(B\mid A)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∩</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∣</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mclose">)</span></span></span></span></span></div>
+<p><strong>Учебный пример.</strong> Если вероятность попасть в комнату A равна 0,01, а из неё найти ключ равна 0,1, общий шанс равен 0,001. Надёжный возврат в A поднимает шанс отдельной продолженной пробы до 0,1.</p>
+<h2>Результаты и вывод</h2>
+<p><strong>Montezuma’s Revenge и Pitfall!.</strong> Авторы показали высокие результаты в трудных играх Atari и исследовали варианты возврата. Разделение поиска и устойчивого исполнения позволяет отдельно оценить хрупкость маршрута.</p>
+<p><strong>Ограничение.</strong> Физический робот не умеет мгновенно восстанавливать произвольное состояние. Для такого случая нужна надёжная политика возврата.</p>
+<h2>Пояснения к понятиям</h2>
+<details><summary>Горизонт исследования</summary>
+
+<p>Случайный выбор действия, фиксация гипотезы на эпизод и возврат к сохранённому состоянию дают разные распределения траекторий. Для честного сравнения нужно указывать доступ к состоянию симулятора и учитывать все шаги, потраченные на повторное достижение границы поиска.</p>
+</details>
+
+<h2>Материалы первоисточника</h2>
+<details><summary>Страница 4 из 47 · открыть изображение</summary>
+
+<p><a href="https://arxiv.org/pdf/2004.12919#page=4">Перейти к странице 4 в PDF</a></p>
+<p><a href="../reviews/source/263-004.jpg" target="_blank"><img loading="lazy" src="../reviews/source/263-004.jpg" alt="Страница 4 работы Go-Explore"></a></p>
+</details>
+
+<p><strong>Сопоставить методы</strong> · <a href="../reader/251.html">251 · Bootstrapped DQN</a> · <a href="../reader/255.html">255 · NoisyNet</a> · <a href="../reader/259.html">259 · bsuite и Deep Sea</a> · <a href="../reader/21.html">21 · See-Touch-Predict: Active Exploration and Online Perception of Terrain Physics With Legged Robots</a></p>
+<p><a href="../RL-2026.html">Карта направлений</a> · <a href="../index.html#r263">Все работы</a></p>
+<nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r263">Все работы</a>　/　263</b><a href="../reviews/263-first-return-then-explore.md">Markdown</a><a href="262.html">← Назад</a><a href="264.html">Далее →</a></nav></main></html>

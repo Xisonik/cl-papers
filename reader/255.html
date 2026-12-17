@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Noisy Networks for Exploration</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css"><main><nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r255">Все работы</a>　/　255</b><a href="../reviews/255-noisy-networks-for-exploration.md">Markdown</a><a href="254.html">← Назад</a><a href="256.html">Далее →</a></nav><h1>Noisy Networks for Exploration</h1>
+<p>Meire Fortunato, Mohammad Gheshlaghi Azar, Bilal Piot, Jacob Menick, Ian Osband, Alex Graves и соавт. · ICLR 2018 · <a href="https://arxiv.org/abs/1706.10295">arXiv 1706.10295</a> · <a href="https://arxiv.org/pdf/1706.10295">Полный текст</a></p>
+<p><strong>Exploration · NoisyNet</strong> · Согласованный поиск</p>
+<h2>Проблема</h2>
+<p>Фиксированная вероятность случайного действия не учитывает, где изменение стратегии может принести пользу.</p>
+<h2>Главная идея</h2>
+<p>Добавить в параметры сети обучаемые масштабы случайного возмущения.</p>
+<h2>Как устроен подход</h2>
+<p>В шумном слое каждый вес образуется из центра и масштабированной случайной величины. Градиент основной задачи изменяет оба параметра. Пока реализация шума сохраняется, несколько состояний получают согласованно смещённые оценки.</p>
+<div class="flow"><div class="step">Случайный шум</div>↓<div class="step">Возмущённые параметры</div>↓<div class="step">Градиент по масштабу шума</div></div>
+<h2>Формулы и обозначения</h2>
+<p>Запись для разбора метода в упрощённых обозначениях.</p>
+<div class="formula"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>w</mi><mo>=</mo><mi>μ</mi><mo>+</mo><mi>σ</mi><mi>ε</mi></mrow><annotation encoding="application/x-tex">w=\mu+\sigma\varepsilon</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="mord mathnormal">ε</span></span></span></span></span></div>
+<p><strong>Учебный пример.</strong> При μ=0,8, σ=0,2 и ε=−1,5 получается 0,5. Если обучение уменьшит σ до 0,02, тот же шум даст 0,77. Так сеть меняет чувствительность к возмущению.</p>
+<h2>Результаты и вывод</h2>
+<p><strong>Atari, DQN и A3C.</strong> В Atari авторы заменили стандартные эвристики в DQN, dueling-агенте и A3C. Для многих игр оценка выросла.</p>
+<p><strong>Ограничение.</strong> Шум параметров не является калиброванной оценкой неопределённости. Частота его обновления влияет на согласованность действий.</p>
+<h2>Пояснения к понятиям</h2>
+<details><summary>Горизонт исследования</summary>
+
+<p>Случайный выбор действия, фиксация гипотезы на эпизод и возврат к сохранённому состоянию дают разные распределения траекторий. Для честного сравнения нужно указывать доступ к состоянию симулятора и учитывать все шаги, потраченные на повторное достижение границы поиска.</p>
+</details>
+
+<h2>Материалы первоисточника</h2>
+<details><summary>Страница 7 из 21 · открыть изображение</summary>
+
+<p><a href="https://arxiv.org/pdf/1706.10295#page=7">Перейти к странице 7 в PDF</a></p>
+<p><a href="../reviews/source/255-007.jpg" target="_blank"><img loading="lazy" src="../reviews/source/255-007.jpg" alt="Страница 7 работы NoisyNet"></a></p>
+</details>
+
+<p><strong>Сопоставить методы</strong> · <a href="../reader/251.html">251 · Bootstrapped DQN</a> · <a href="../reader/259.html">259 · bsuite и Deep Sea</a> · <a href="../reader/263.html">263 · Go-Explore</a> · <a href="../reader/21.html">21 · See-Touch-Predict: Active Exploration and Online Perception of Terrain Physics With Legged Robots</a></p>
+<p><a href="../RL-2026.html">Карта направлений</a> · <a href="../index.html#r255">Все работы</a></p>
+<nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r255">Все работы</a>　/　255</b><a href="../reviews/255-noisy-networks-for-exploration.md">Markdown</a><a href="254.html">← Назад</a><a href="256.html">Далее →</a></nav></main></html>

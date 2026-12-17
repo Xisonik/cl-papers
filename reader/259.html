@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Behaviour Suite for Reinforcement Learning</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css"><main><nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r259">Все работы</a>　/　259</b><a href="../reviews/259-behaviour-suite-for-reinforcement-learning.md">Markdown</a><a href="258.html">← Назад</a><a href="260.html">Далее →</a></nav><h1>Behaviour Suite for Reinforcement Learning</h1>
+<p>Ian Osband, Yotam Doron, Matteo Hessel, John Aslanides, Eren Sezener, Andre Saraiva и соавт. · ICLR 2020 · <a href="https://arxiv.org/abs/1908.03568">arXiv 1908.03568</a> · <a href="https://arxiv.org/pdf/1908.03568">Полный текст</a> · <a href="https://github.com/deepmind/bsuite">Код</a></p>
+<p><strong>Exploration · bsuite и Deep Sea</strong> · Согласованный поиск</p>
+<h2>Проблема</h2>
+<p>Высокий средний балл в большой игре не показывает, умеет ли агент проводить согласованное исследование.</p>
+<h2>Главная идея</h2>
+<p>Разложить поведение на небольшие контролируемые тесты и постепенно менять их сложность.</p>
+<h2>Как устроен подход</h2>
+<p>В Deep Sea полезный исход требует продолжать движение к дальнему краю, хотя отдельные шаги затратны. Назначение действий зависит от состояния. Рост размера сетки увеличивает необходимый горизонт. Другие тесты отдельно проверяют память и устойчивость к шуму.</p>
+<div class="flow"><div class="step">Размер сетки</div>↓<div class="step">Повторные испытания</div>↓<div class="step">Стоимость открытия цели</div></div>
+<h2>Формулы и обозначения</h2>
+<p>Запись для разбора метода в упрощённых обозначениях.</p>
+<div class="formula"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>N</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P_{\mathrm{uniform}}=2^{-N}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathrm mtight">uniform</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8913em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8913em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span></span></span></span></span></span></span></span></span></span></span></span></span></div>
+<p><strong>Учебный пример.</strong> При N=15 равновероятный независимый выбор даёт один успешный путь в среднем на 32 768 попыток. Для N=20 потребуется уже около миллиона. Это ориентир случайной стратегии.</p>
+<h2>Результаты и вывод</h2>
+<p><strong>Диагностические среды RL.</strong> Авторы предлагают воспроизводимый набор диагностик с эталонными реализациями. Изменение размера задачи помогает увидеть, как быстро растёт требуемый бюджет.</p>
+<p><strong>Ограничение.</strong> Прохождение теста изолирует конкретную способность, но не гарантирует перенос на сложную визуальную среду.</p>
+<h2>Пояснения к понятиям</h2>
+<details><summary>Горизонт исследования</summary>
+
+<p>Случайный выбор действия, фиксация гипотезы на эпизод и возврат к сохранённому состоянию дают разные распределения траекторий. Для честного сравнения нужно указывать доступ к состоянию симулятора и учитывать все шаги, потраченные на повторное достижение границы поиска.</p>
+</details>
+
+<h2>Материалы первоисточника</h2>
+<details><summary>Страница 5 из 19 · открыть изображение</summary>
+
+<p><a href="https://arxiv.org/pdf/1908.03568#page=5">Перейти к странице 5 в PDF</a></p>
+<p><a href="../reviews/source/259-005.jpg" target="_blank"><img loading="lazy" src="../reviews/source/259-005.jpg" alt="Страница 5 работы bsuite и Deep Sea"></a></p>
+</details>
+
+<p><strong>Сопоставить методы</strong> · <a href="../reader/251.html">251 · Bootstrapped DQN</a> · <a href="../reader/255.html">255 · NoisyNet</a> · <a href="../reader/263.html">263 · Go-Explore</a> · <a href="../reader/21.html">21 · See-Touch-Predict: Active Exploration and Online Perception of Terrain Physics With Legged Robots</a></p>
+<p><a href="../RL-2026.html">Карта направлений</a> · <a href="../index.html#r259">Все работы</a></p>
+<nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r259">Все работы</a>　/　259</b><a href="../reviews/259-behaviour-suite-for-reinforcement-learning.md">Markdown</a><a href="258.html">← Назад</a><a href="260.html">Далее →</a></nav></main></html>

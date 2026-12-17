@@ -1,0 +1,9 @@
+.base-table table {
+  width: 100%;
+  font-size: 0.92rem;
+}
+
+.base-table td,
+.base-table th {
+  vertical-align: top;
+}

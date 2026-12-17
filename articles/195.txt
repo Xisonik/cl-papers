@@ -1,0 +1,148 @@
+Can an LLM Program the Weights of a Robot Policy?
+https://huggingface.co/blog/herooooooooo/can-an-llm-program-the-weights-of-a-lewam-robot-po
+
+We gave GPT-6 Astra a robot policy's weights, a Python kernel and a simulator, and asked it to fix the policy's natural failures by editing tensors directly. It found causal levers on the actions within minutes. Across eight sessions and 300 fresh starts, none of its seven edits made the robot succeed more often than the unedited policy.
+
+Introduction
+
+Earlier this month, MIT CSAIL published Sparks of Weight-Space Programming. They gave GPT-6 Astra a Python kernel with a network's weights loaded and a budget of forward passes, then asked it to change the model's behaviour by editing the weights directly. In one experiment it edited 0.016% of Qwen3.5-0.8B and raised MATH-500 from 7.9% to 48.1%, mostly by stopping the model from looping. Nathan Barry then showed that the hard part of that edit, choosing the write vector of a rank-1 update, is a linear program. Solving it directly gives a comparable result with about 8× fewer changed weights.
+
+Both results concern language models. There, a behaviour like "loops until the token limit" has a direction in the residual stream, and checking an edit means running a benchmark. We wanted to know whether the same idea carries over to a visuomotor robot policy. Its failures are motor failures: it tips the nut, misses the peg, or stalls above the target. The only way to know whether an edit helped is to run the robot again.
+
+Given full tensor access, a numerical workspace and a small budget of closed-loop simulator rollouts, can an LLM editor write a weight edit that repairs natural failures of a robot policy, without breaking the cases that already worked? And does giving it causal diagnostics help?
+
+The short answer, for now, is no. This post describes the setup, a four-session pilot, four more sessions to replicate it, and an independent evaluation on 300 fresh starts. In the pilot every editor established a causal effect on the robot's actions, and on one checkpoint all six sessions looked like they had fixed failures on their practice states. On the independent starts, none of the seven submitted edits did better than the unedited policy (−2.3 to +3.0 percentage points). Only one beat a random edit of the same size, and only because that random edit did damage. Giving the editor causal diagnostics did not help either.
+
+The policy and its failures
+
+The policy is LeWAM, a flow-matching visuomotor policy. A ResNet-18 encoder feeds a four-block mixture-of-transformers with separate state and action streams. Each block has its own qkv_action, out_action and mlp_action weights. The action head integrates 8 flow steps to produce chunks of 10 actions, 2 of which are executed per replan. The task is robomimic Square: pick up a square nut and place it on a peg within 400 actions, from RGB only.
+
+We use two checkpoints from the same lineage: the original policy and a rich continuation fine-tuned with extra supervision. Each start fixes the environment seed and the flow-noise seed, so two policies, or a policy and its edit, can be compared on exactly the same start.
+
+Thirty-two fresh starts per checkpoint, sorted by length. Successes end when the nut is on the peg. Failures never end early: the policy keeps acting until the 400-action limit.
+
+The failures are the kind you'd expect from a policy trained by behaviour cloning. It grasps the nut and tips it off the peg. It lifts and loses the nut and doesn't recover. It stalls just above the grasp point. None of these is a single obvious "bad direction" ahead of time, which is what makes the question interesting.
+
+What the editor gets
+
+We adapted the iterative setup from the Sparks paper as closely as we could. The prompt follows the reference prompt section by section, and every difference is logged (note 1). In each session, Astra (reasoning effort max, direct API) gets:
+
+Two information conditions differ only in evidence:
+
+We also pre-specified four non-LLM arms, so that a positive result could be interpreted:
+
+If an LLM edit only matches B, it found no useful direction. If it only matches D, a few hundred gradient steps would have done as well.
+
+What happened before
+
+This is not the first time we pointed Astra at this policy. Earlier, smaller sessions are why the protocol looks the way it does:
+
+So the prior was not encouraging. Weight-space programming clearly works for localizing a planted fault in this network. It is much less clear that it can repair something nobody planted.
+
+Four sessions
+
+The pilot ran one session per cell, {original, rich} × {E, F}, in fixed order with no retries. All four used their 12 calls.
+
+Before submitting, each editor had to run its edit and the original side by side on the same practice states. Those paired checks are the only outcome data it saw:
+
+Each column is one practice start, run with the original weights (top) and the edited weights (bottom) under the same flow noise. The editor chose these starts, so they are not an independent result.
+
+Three things stood out.
+
+The editor is honest about its own results. The original · F session saw two regressions: D000 and D001 went from success to failure because the edited policy no longer lifted the nut. It reverted every change and verified equality with the source. The original · E session's final answer opens with "The tested edit did not improve task success." Neither claimed a repair it did not observe.
+
+The final turn cannot undo anything. Two editors (original · E and rich · F) wrote that their own predeclared retention criterion said to revert, but the 12th turn allows no code. Their edits were submitted anyway. We evaluate them as submitted and did not roll them back ourselves, since that would be us choosing the endpoint. It is a protocol flaw. In the next round the prompt will say that turn 11 is the last turn that can execute.
+
+Everything happened in block 3. Every submitted edit is in the last transformer block's action stream, the layer closest to the flow head. That matches what the Sparks edit did with late layers in Qwen. It may also reflect where the effects are easiest to see in snapshots, rather than where the failures originate.
+
+Where the time went
+
+The Sparks run that fixed looping took 158 turns over 20.3 hours. Most of that time went into choosing the write vector. Ours are 12 turns of about 20 minutes, and the split is different:
+
+Wall-clock time per session, from saved receipts. Kernel cells and snapshot replays take seconds each and barely show. The long dark block near the end is the final paired validation.
+
+Roughly half of each session (9–10 minutes) is Astra thinking. The other half (9–14 minutes) is closed-loop rollouts, mostly the final paired validation. Inspecting the network is nearly free: all kernel cells and snapshot replays together take under 30 seconds per session. Finding out whether an edit works is the expensive part.
+
+What the edits looked like
+
+The edits are small and come with mechanistic stories. Let $W \in \mathbb{R}^{192 \times 768}$ be the down-projection mlp_action.3.weight in block 3. Column $w_j$ is how hidden neuron $j$ writes into the 192-dimensional action stream.
+
+L2 norm of each submitted edit, per column of the edited matrix, read from the saved patches. Each editor picked a handful of neurons, or one attention head, and left the rest of the matrix untouched.
+
+rich · F found two neurons (226 and 468) that were selectively active at the two pre-grasp stalls it inspected. Its first hypothesis was that they inhibit descent. Suppressing them at two strengths produced roughly proportional changes in the predicted actions, but in the wrong direction: they increased downward commands. So it reversed course and amplified them:
+
+wj←3 wj,j∈{226,468} w_j \leftarrow 3\,w_j, \qquad j \in \{226, 468\} wj​←3wj​,j∈{226,468}
+
+That is 2 × 192 = 384 entries. On its six validation states the edit went from 2/6 to 3/6, with one repair (disc003, timeout → success in 115 actions) and no regressions.
+
+rich · E went after attention instead. It took the 48-dimensional output of action-attention head 0 and computed the mean difference between failure and control snapshots. It orthogonalized that against the control means, giving a direction $v \in \mathbb{R}^{48}$ that was prominent during stalls and wrote toward downward motion. It then removed that direction from head 0's slice of out_action. This is a rank-one edit of the same family as the Sparks one:
+
+Wout[:,h0]←Wout[:,h0]−(Wout[:,h0] v) v⊤ W_{\text{out}}[:, h_0] \leftarrow W_{\text{out}}[:, h_0] - \big(W_{\text{out}}[:, h_0]\, v\big)\, v^\top Wout​[:,h0​]←Wout​[:,h0​]−(Wout​[:,h0​]v)v⊤
+
+That is 192 × 48 = 9,216 entries, with L2 0.648. At half strength it raised normalized vertical commands by 0.160 on failure snapshots, against 0.004 on controls. That is a clean causal signal at the action level. At full strength it rescued disc011 and disc012 (1/6 → 3/6, no regressions).
+
+original · E modified the x-directed contributions of eight failure-selective neurons. In snapshots, lateral pushing dropped in proportion, as predicted. But on seven paired rollouts the success count was identical: 1/7 before and 1/7 after. In its own words: "This establishes a causal contribution to predicted actions, not a successful repair."
+
+That sentence is the main lesson of the pilot. Every session established a causal effect on the action chunk. Turning that into a change in whether the nut ends up on the peg is a different and much harder problem.
+
+Why practice states can mislead
+
+The editor's paired checks are weak evidence for three reasons:
+
+The Sparks setting has an advantage here. A benchmark of hundreds of problems is cheap to run in a forward pass. Our equivalent is a 400-step closed-loop episode that takes about 25 seconds of simulation and GPU time, so the editor sees a few dozen outcomes at most.
+
+The independent panel
+
+Before any evaluation, we froze a panel of 300 new starts, disjoint from every seed used anywhere else in the project, together with the list of endpoints to evaluate on it. The analysis script was also fixed before any panel outcome was read. It computes Wilson intervals for each endpoint's success rate. Against the unedited source on the same starts, it counts repairs $b$ (A fails, the edit succeeds) and regressions $c$, and runs the exact McNemar test:
+
+p=min⁡ ⁣(1, 2∑i=0min⁡(b,c)(b+ci) 2−(b+c)) p = \min\!\Big(1,\; 2 \sum_{i=0}^{\min(b,c)} \binom{b+c}{i}\, 2^{-(b+c)}\Big) p=min(1,2i=0∑min(b,c)​(ib+c​)2−(b+c))
+
+The panel runs in nested stages, so it can grow without its size being chosen by the results. Stage 1 is 12 endpoints on the first 100 starts: both sources, the three submitted edits, one random control per edit, and one C and one D per source. Stage 2 extends the same endpoints to all 300 starts. The plan was that time and the deadline, not the stage 1 results, would decide whether stage 2 runs.
+
+Stage 1 finished overnight: 1,200 episodes, no errors, about 7 hours on one laptop GPU, $0. It was negative.
+
+One session per cell can't tell E from F, so we spent most of the remaining API budget on four more rich-source sessions: two E and two F, with the byte-identical recipe ($17.47). Before evaluating them, we froze and committed a second endpoint list: the four new edits, each with one random edit of the same norm and seeds fixed in advance.
+
+We had first decided to skip stage 2. We then ran it after all, exactly as planned, together with the replication's endpoints on the same 200 extra starts. Both decisions came after we had seen earlier results, and the paper says so. In total: 20 endpoints on all 300 starts, 5,999 episodes, no errors, about 26 hours for the last 3,936 of them, $0. (The one missing episode is an unedited run cut off when we paused the panel. Our rules say a started episode is never rerun.)
+
+Success on all 300 independent starts with Wilson 95% intervals. The dotted line and shaded band are the unedited policy. Hollow diamonds: each LLM edit's random edit of the same norm. Right column: starts the edit fixed / broke relative to the unedited policy on the same start and flow noise. #1 is the pilot; #2 and #3 are the replication.
+
+Five things stand out.
+
+With 300 paired starts the panel detects differences of about 5–7 points with 80% power, so effects that large are unlikely for these edits. Smaller ones are not ruled out. Three sessions per cell can reveal a large, consistent benefit from diagnostics, not a small one.
+
+The panel also lets us check, after the fact, how easily a practice check is passed by chance. A random edit is a null edit by construction. Using its paired outcomes on all 300 starts, we can work out exactly how often a practice set like the editors' (four or five unedited failures plus one or two successes) would show "at least one repair and no regression". Across the seven random controls the answer is 33–55%. That includes the random edit that costs 8.7 points, which passes 42% of the time.
+
+The comparison arms are already built. Gradient adaptation (D) selected the smallest learning rate (1e-5) for all six seed/source pairs. It moved held-out action loss only slightly: from 0.2857 to 0.2853 for original and from 0.2946 to 0.2903 for rich. Bias calibration (C) shifts each action dimension by at most 0.05 z-units. Neither changes much, which makes them reasonable "do almost nothing sensible" references.
+
+Why robots are harder than loops
+
+The looping edit in Sparks and Barry's LP reformulation both rely on a convenient property: the failure is visible per token in the forward pass, and fixing the representation at the failure point fixes the behaviour. In a closed-loop policy that link is much weaker:
+
+Barry's observation was that once you have a direction, choosing the edit is an optimization problem with a clean objective. We don't have a clean objective at the action level. "Increase upward commands at stalls" is easy to satisfy, and it is not obviously the same thing as succeeding more often. That gap is what the panel measures.
+
+Limitations and what's next
+
+Both rounds came back negative on all 300 starts, and we report them as they are. The full study would let the editor's final check use practice starts it can't choose, let the final turn revert, and give one arm four times the budget. The takeaway so far: an LLM editor finds causal levers on a robot policy's actions quickly and cheaply, at about $5 and 20 minutes per session, but at this budget those levers did not turn into task success.
+
+Citation
+
+my draft paper
+
+This post builds directly on Takehi, Teoh, Zhang and Khattab, Sparks of Weight-Space Programming (MIT CSAIL, 2026), and on Nathan Barry, Can a Linear Program Do Weight-Space Programming? (nathan.rs, Nov 2026).
+
+Notes
+
+More from this author
+
+Finding grounded evidence in video
+
+Building richer data for Physical AI
+
+The paired panel makes the trade-off tangible. Rich E #3 repaired 33 starts and broke 24, so 57 outcomes flipped even though the net change was only nine. Reporting repair rate among the original failures and regression rate among the original successes alongside the net change would make it easier to compare edits across checkpoints with different baseline success rates.
+
+Thanks, this is a really useful suggestion. On the 300-start panel, rich E #3 fixes 35.5% of the unedited policy's failures (33/93) and breaks 11.6% of its successes (24/207). Its same-norm random edit fixes about as many, 32.3%, but breaks far more, 27.1%. Across all six rich edits the averages are 21.5% fixed and 9.7% broken. Their random controls come out almost the same, at 20.1% and 10.4%.
+
+I am still trying to learn and i'm guessing llm can't reliable thinker here and i am working on a larger study/paperbut from your point i got that failures are fragile. every edit, random ones included, flips a good share of failures into successes. That explains why the main paper practice checks, which were mostly on failures, looked like progress. Second, E #3 isn't better at repairing than random; it's better at not breaking things. We'll add both rates to the paper. Thanks again!
+
+· Sign up or log in to comment

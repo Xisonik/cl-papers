@@ -1,0 +1,60 @@
+LIBERO-Plus
+https://sylvestf.github.io/LIBERO-plus/
+
+Our systematic evaluation across seven perturbation dimensions reveals significant fragility in current VLA models. The table below summarizes model performance under different perturbations, where the first row for each model reports the task success rate (%) under each perturbation dimension (with "Original" indicating performance on unperturbed inputs), and the second row (denoted by ↓) shows the corresponding absolute performance drop. The results highlight substantial variations in robustness across models and perturbation types.
+
+Models show surprising insensitivity to language perturbations
+
+Contrary to expectations, language perturbations result in the smallest average performance drop (-25.3) across most models. This apparent robustness is counter-intuitive and merits deeper investigation.
+
+Surprisingly, even without any valid language input, the performance of some models remained largely unchanged. In practice, they degenerate into a form that disregards language, behaving more like a Vision-Action (VA) model.
+
+When target objects in instructions were replaced with alternatives, models continued to execute the original task, with success rates dropping nearly to zero in modified scenarios.
+
+But the reasons are not as promising as they might seem
+
+We observed that models exhibit surprising resilience to background changes and limited sensitivity to light variations. This raised important questions about what representations the models are actually learning.
+
+Models demonstrate an ability to ignore distracting objects, but fail to generalize when target objects are displaced. This indicates they rely on memorized positional cues rather than learning invariant object semantics.
+
+Performance under light perturbations is limited because illumination changes primarily affect the third-person view and global appearance, whereas the wrist view remains relatively stable and provides critical close-range geometric cues.
+
+Models fail dramatically with minor changes in viewpoint or initial configuration
+
+Models are most vulnerable to changes in camera viewpoint and robot initial state, which require a high-level understanding of spatial geometry and proprioception.
+
+Altering camera position, orientation, or field-of-view causes dramatic performance drops, revealing models' dependence on fixed visual perspectives rather than true 3D understanding.
+
+Changing the manipulator's initial pose significantly impacts success rates, indicating limited generalization across different configurations and a lack of deep kinematic understanding.
+
+Models fail catastrophically when multiple perturbations occur simultaneously
+
+While single-dimension perturbations demonstrate some level of robustness, real-world scenarios often involve multiple simultaneous perturbations. We introduced the concept of Compositional Generalization Gap to quantitatively measure model performance under combined perturbations.
+
+Below is the heatmap of conditional probabilities under pairwise perturbations. Upper triangular entries represent independence-based products of single-dimension probabilities, while lower triangular entries show actual joint outcomes.
+
+We defined the Compositionality Gap as the covariance between perturbation variables given successful outcomes:
+
+Where:
+
+Our experiments revealed consistent negative compositionality gaps, showing that:
+
+Building on our in-depth robustness analysis, we introduce LIBERO-Plus, a comprehensive benchmark designed to establish a rigorous leaderboard for evaluating generalization capabilities across the key vulnerability dimensions identified in our study. The benchmark construction follows a systematic two-stage process: (1) expanding the original LIBERO benchmark through seven distinct perturbation factors, followed by task filtering and category balancing based on our empirical findings; and (2) evaluating the resulting tasks using four representative models and stratifying them into five difficulty levels (Level-1 to Level-5) according to observed accuracy distributions. This structured approach enables meaningful cross-model comparisons and establishes a standardized leaderboard for tracking progress in VLA robustness.
+
+The figure below illustrates model performance across difficulty levels under four representative perturbation factors, providing insights into generalization capabilities under controlled distribution shifts.
+
+We conducted a comprehensive review of existing studies evaluating generalization performance in VLA models, with particular focus on recent test suites. The table below provides a systematic comparison of these evaluation methodologies, highlighting their coverage across different perturbation dimensions and methodological approaches.
+
+Systematic exposure to varied conditions enhances generalization
+
+We constructed LIBERO-Plus, an extensive benchmark with 10,030 tasks spanning seven perturbation dimensions, and created a diverse training dataset with over 20,000 successful trajectories collected under systematically varied conditions that differ substantially from the evaluation scenarios.
+
+Our method achieved 92.8% success rate under camera perturbations, surpassing the next best model by 37.2 percentage points.
+
+Significant improvements were also observed under noise (89.3%) and layout (77.6%) perturbations, demonstrating that training with varied data enhances robustness to a wide range of environmental variations.
+
+The following videos showcase various failure cases, illustrating how these 7D perturbations affect model performance.
+
+Our findings challenge the assumption that high original LIBERO benchmark scores equate to true competency. Current VLA models remain brittle, showing particular vulnerability to camera and robot state changes, largely ignore language instructions, and exhibit positional bias rather than genuine semantic understanding.
+
+We call upon the community to prioritize true diversity in evaluation practices and develop architectures capable of robust generalization beyond limited benchmark environments.

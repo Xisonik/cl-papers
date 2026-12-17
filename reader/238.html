@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Human-Timescale Adaptation in an Open-Ended Task Space</title><link rel="stylesheet" href="katex.min.css"><link rel="stylesheet" href="style.css"><main><nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r238">Все работы</a>　/　238</b><a href="../reviews/238-human-timescale-adaptation-in-an-open-ended-task-space.md">Markdown</a><a href="237.html">← Назад</a><a href="239.html">Далее →</a></nav><h1>Human-Timescale Adaptation in an Open-Ended Task Space</h1>
+<p>Adaptive Agents Team (DeepMind) · arXiv 2023 · <a href="https://arxiv.org/abs/2301.07608">arXiv 2301.07608</a> · <a href="https://arxiv.org/pdf/2301.07608">Полный текст</a></p>
+<p><strong>Meta-RL · AdA</strong> · Обобщение на новые правила</p>
+<h2>Проблема</h2>
+<p>На ограниченном наборе задач легко запомнить решения вместо приобретения способности быстро разбираться в новых правилах.</p>
+<h2>Главная идея</h2>
+<p>Совместно увеличивать разнообразие заданий, длительность памяти и размер агента.</p>
+<h2>Как устроен подход</h2>
+<p>Генератор формирует множество игровых ситуаций. Автоматическое расписание чаще предлагает задачи у границы текущих возможностей. Агент запоминает результаты попыток и использует их в пределах того же испытания. Оценка на новых задачах проверяет скорость адаптации.</p>
+<div class="flow"><div class="step">Генератор правил</div>↓<div class="step">Задачи подходящей сложности</div>↓<div class="step">Адаптация в новых мирах</div></div>
+<h2>Формулы и обозначения</h2>
+<p>Запись для разбора метода в упрощённых обозначениях.</p>
+<div class="formula"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Δ</mi><mi>K</mi></msub><mo>=</mo><msub><mi>R</mi><mi>K</mi></msub><mo>−</mo><msub><mi>R</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\Delta_K=R_K-R_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord">Δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.07153em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.07153em;">K</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></div>
+<p><strong>Учебный пример.</strong> Если первая попытка дала 0,2, а пятая 0,7, прирост равен 0,5. Начальный уровень важен отдельно. Агент с 0,8 на всех попытках имеет нулевой прирост при более высоком результате.</p>
+<h2>Результаты и вывод</h2>
+<p><strong>Открытое пространство задач XLand.</strong> В XLand авторы показали быструю адаптацию к новым заданиям и исследовали зависимость результата от масштаба сети, памяти и разнообразия обучения.</p>
+<p><strong>Ограничение.</strong> Сопоставление со скоростью человека относится к конкретным испытаниям. Общая стоимость предварительного обучения существенно отличается.</p>
+<h2>Пояснения к понятиям</h2>
+<details><summary>Как отложить действительно новую задачу</summary>
+
+<p>Новый случайный старт в знакомом мире проверяет устойчивость исполнения. Неизвестная комбинация известных правил проверяет композицию. Новая физическая закономерность требует более широкого переноса. Результаты для этих разбиений следует приводить раздельно.</p>
+</details>
+
+<h2>Материалы первоисточника</h2>
+<details><summary>Страница 3 из 64 · открыть изображение</summary>
+
+<p><a href="https://arxiv.org/pdf/2301.07608#page=3">Перейти к странице 3 в PDF</a></p>
+<p><a href="../reviews/source/238-003.jpg" target="_blank"><img loading="lazy" src="../reviews/source/238-003.jpg" alt="Страница 3 работы AdA"></a></p>
+</details>
+
+<p><strong>Сопоставить методы</strong> · <a href="../reader/240.html">240 · XLand-MiniGrid</a> · <a href="../reader/245.html">245 · Alchemy</a> · <a href="../reader/57.html">57 · Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning</a></p>
+<p><a href="../RL-2026.html">Карта направлений</a> · <a href="../index.html#r238">Все работы</a></p>
+<nav><a href="../RL-2026.html">Карта</a><b><a href="../index.html#r238">Все работы</a>　/　238</b><a href="../reviews/238-human-timescale-adaptation-in-an-open-ended-task-space.md">Markdown</a><a href="237.html">← Назад</a><a href="239.html">Далее →</a></nav></main></html>
