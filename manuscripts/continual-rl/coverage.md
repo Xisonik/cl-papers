@@ -13,119 +13,119 @@
 | [024 · Advancements and Challenges in Continual Reinforcement Learning: A Comprehensive Review](../../reviews/024-advancements-and-challenges-in-continual-reinforcement-le.md) | 3 | Введение |
 | [226 · COOM: A Game Benchmark for Continual Reinforcement Learning](../../reviews/226-coom-a-game-benchmark-for-continual-reinforcement-learni.md) | 4 | Введение |
 | [187 · Continual Reinforcement Learning Is an Integration Problem](../../reviews/187-continual-reinforcement-learning-is-an-integration-proble.md) | 5 | Введение |
-| [188 · A Definition of Continual Reinforcement Learning](../../reviews/188-a-definition-of-continual-reinforcement-learning.md) | 6 | Постановка и критерии оценки |
-| [056 · Continual World: A Robotic Benchmark For Continual Reinforcement Learning](../../reviews/056-continual-world-a-robotic-benchmark-for-continual-reinfor.md) | 7 | Удержание и перенос |
-| [214 · CORA: Benchmarks, Baselines, and Metrics as a Platform for Continual Reinforcement Learning Agents](../../reviews/214-cora-benchmarks-baselines-and-metrics-as-a-platform-for.md) | 8 | Потери при смене |
-| [223 · The Stability Gap in Continual Reinforcement Learning](../../reviews/223-the-stability-gap-in-continual-reinforcement-learning.md) | 9 | Потери при смене |
-| [225 · Model-Free Non-Stationary RL: Near-Optimal Regret and Applications in Multi-Agent RL and Inventory Control](../../reviews/225-model-free-non-stationary-rl-near-optimal-regret-and-app.md) | 10 | Потери при смене |
-| [060 · PackNet: Adding Multiple Tasks to a Single Network by Iterative Pruning](../../reviews/060-packnet-adding-multiple-tasks-to-a-single-network-by-iter.md) | 11 | Маски, разреженные подсети и изоляция параметров |
-| [075 · Lifelong Reinforcement Learning with Modulating Masks](../../reviews/075-lifelong-reinforcement-learning-with-modulating-masks.md) | 12 | Маски, разреженные подсети и изоляция параметров |
-| [067 · Mastering Continual Reinforcement Learning through Fine-Grained Sparse Network Allocation and Dormant Neuron Exploration](../../reviews/067-mastering-continual-reinforcement-learning-through-fine-g.md) | 13 | Маски, разреженные подсети и изоляция параметров |
-| [062 · Weigh for transfer: Adaptive self-weighted neuron modulation for continual reinforcement learning](../../reviews/062-weigh-for-transfer-adaptive-self-weighted-neuron-modulati.md) | 14 | Маски, разреженные подсети и изоляция параметров |
-| [072 · How to Find and Reuse Policies for Continuous Adaptation in Lifelong Reinforcement Learning](../../reviews/072-how-to-find-and-reuse-policies-for-continuous-adaptation.md) | 15 | Маски, разреженные подсети и изоляция параметров |
-| [069 · Neuro-evolutionary Continual Reinforcement Learning](../../reviews/069-nevo-crl-neuro-evolutionary-continual-reinforcement-learn.md) | 16 | Маски, разреженные подсети и изоляция параметров |
-| [101 · Continual Reinforcement Learning for Quadruped Robot Locomotion](../../reviews/101-continual-rl-for-quadruped-robot-locomotion.md) | 17 | Маски, разреженные подсети и изоляция параметров |
-| [076 · Progressive Neural Networks](../../reviews/076-progressive-neural-networks.md) | 18 | Маски, разреженные подсети и изоляция параметров |
-| [094 · HyperMask: Adaptive Hypernetwork-based Masks for Continual Learning](../../reviews/094-hypermask.md) | 19 | Маски, разреженные подсети и изоляция параметров |
-| [095 · Pooling-based gate networks for dynamic modular continual learning](../../reviews/095-pooling-based-gate-networks.md) | 20 | Маски, разреженные подсети и изоляция параметров |
-| [099 · Parameter Merging with Gradient-Guided Supermasks in Online Continual Learning](../../reviews/099-parameter-merging-with-gradient-guided-supermasks-in-onli.md) | 21 | Маски, разреженные подсети и изоляция параметров |
-| [213 · Lifelong Policy Gradient Learning of Factored Policies for Faster Training Without Forgetting](../../reviews/213-lifelong-policy-gradient-learning-of-factored-policies-f.md) | 22 | Базисы, поправки и композиция экспертов |
-| [065 · Continual Knowledge Adaptation for Reinforcement Learning](../../reviews/065-continual-knowledge-adaptation-for-reinforcement-learning.md) | 23 | Базисы, поправки и композиция экспертов |
-| [074 · SARAM: Sparse Adapter Allocation with Reuse and Merging for Lifelong Robot Learning](../../reviews/074-saram-sparse-adapter-allocation-with-reuse-and-merging-fo.md) | 24 | Базисы, поправки и композиция экспертов |
-| [122 · HTAC: Hierarchical Task-Aware Composition for Continual Offline Reinforcement Learning](../../reviews/122-htac-hierarchical-task-aware-composition.md) | 25 | Базисы, поправки и композиция экспертов |
-| [190 · Towards Efficient Transfer in Continual Reinforcement Learning through Mixture of Routers and Experts](../../reviews/190-towards-efficient-transfer-in-continual-reinforcement-lea.md) | 26 | Базисы, поправки и композиция экспертов |
-| [102 · Hierarchically structured task-agnostic continual learning](../../reviews/102-hierarchically-structured-task-agnostic-cl.md) | 27 | Базисы, поправки и композиция экспертов |
-| [125 · Autonomous Option Invention for Continual Hierarchical Reinforcement Learning and Planning](../../reviews/125-autonomous-option-invention-for-continual-hierarchical-rl.md) | 28 | Базисы, поправки и композиция экспертов |
-| [103 · ScaleMoE: Mixture-of-Experts for Scalable Continuous Control in Actor-Critic Reinforcement Learning](../../reviews/103-scalemoe-moe-for-actor-critic-rl.md) | 29 | Базисы, поправки и композиция экспертов |
-| [118 · Unsupervised Hierarchical Skill Discovery](../../reviews/118-unsupervised-hierarchical-skill-discovery.md) | 30 | Базисы, поправки и композиция экспертов |
-| [124 · Creating Multi-Level Skill Hierarchies in Reinforcement Learning](../../reviews/124-creating-multi-level-skill-hierarchies-in-rl.md) | 31 | Базисы, поправки и композиция экспертов |
-| [123 · Goal-Oriented Skill Abstraction for Offline Multi-Task Reinforcement Learning](../../reviews/123-go-skill.md) | 32 | Базисы, поправки и композиция экспертов |
-| [059 · Overcoming catastrophic forgetting in neural networks](../../reviews/059-overcoming-catastrophic-forgetting-in-neural-networks.md) | 33 | Регуляризация по важности параметров |
-| [196 · Memory Aware Synapses: Learning what (not) to forget](../../reviews/196-memory-aware-synapses-learning-what-not-to-forget.md) | 34 | Регуляризация по важности параметров |
-| [199 · Continual Learning Through Synaptic Intelligence](../../reviews/199-continual-learning-through-synaptic-intelligence.md) | 35 | Регуляризация по важности параметров |
-| [198 · Progress & Compress: A scalable framework for continual learning](../../reviews/198-progress-compress-a-scalable-framework-for-continual-lear.md) | 36 | Регуляризация по важности параметров |
-| [068 · Parameter-Level Soft-Masking for Continual Learning](../../reviews/068-parameter-level-soft-masking-for-continual-learning.md) | 37 | Регуляризация по важности параметров |
-| [197 · Variational Continual Learning](../../reviews/197-variational-continual-learning.md) | 38 | Регуляризация по важности параметров |
-| [224 · Where Does Forgetting Live in Actor-Critic? Component-Wise Diagnosis and Targeted Protection in Continual Reinforcement Learning](../../reviews/224-where-does-forgetting-live-in-actor-critic-component-wis.md) | 39 | Регуляризация по важности параметров |
+| [188 · A Definition of Continual Reinforcement Learning](../../reviews/188-a-definition-of-continual-reinforcement-learning.md) | 6 | Постановка задачи и критерии оценки |
+| [056 · Continual World: A Robotic Benchmark For Continual Reinforcement Learning](../../reviews/056-continual-world-a-robotic-benchmark-for-continual-reinfor.md) | 7 | Удержание навыков и прямой перенос |
+| [214 · CORA: Benchmarks, Baselines, and Metrics as a Platform for Continual Reinforcement Learning Agents](../../reviews/214-cora-benchmarks-baselines-and-metrics-as-a-platform-for.md) | 8 | Кратковременные потери при смене режима |
+| [223 · The Stability Gap in Continual Reinforcement Learning](../../reviews/223-the-stability-gap-in-continual-reinforcement-learning.md) | 9 | Кратковременные потери при смене режима |
+| [225 · Model-Free Non-Stationary RL: Near-Optimal Regret and Applications in Multi-Agent RL and Inventory Control](../../reviews/225-model-free-non-stationary-rl-near-optimal-regret-and-app.md) | 10 | Кратковременные потери при смене режима |
+| [060 · PackNet: Adding Multiple Tasks to a Single Network by Iterative Pruning](../../reviews/060-packnet-adding-multiple-tasks-to-a-single-network-by-iter.md) | 11 | Изоляция параметров и разреженные подсети |
+| [075 · Lifelong Reinforcement Learning with Modulating Masks](../../reviews/075-lifelong-reinforcement-learning-with-modulating-masks.md) | 12 | Изоляция параметров и разреженные подсети |
+| [067 · Mastering Continual Reinforcement Learning through Fine-Grained Sparse Network Allocation and Dormant Neuron Exploration](../../reviews/067-mastering-continual-reinforcement-learning-through-fine-g.md) | 13 | Изоляция параметров и разреженные подсети |
+| [062 · Weigh for transfer: Adaptive self-weighted neuron modulation for continual reinforcement learning](../../reviews/062-weigh-for-transfer-adaptive-self-weighted-neuron-modulati.md) | 14 | Изоляция параметров и разреженные подсети |
+| [072 · How to Find and Reuse Policies for Continuous Adaptation in Lifelong Reinforcement Learning](../../reviews/072-how-to-find-and-reuse-policies-for-continuous-adaptation.md) | 15 | Изоляция параметров и разреженные подсети |
+| [069 · Neuro-evolutionary Continual Reinforcement Learning](../../reviews/069-nevo-crl-neuro-evolutionary-continual-reinforcement-learn.md) | 16 | Изоляция параметров и разреженные подсети |
+| [101 · Continual Reinforcement Learning for Quadruped Robot Locomotion](../../reviews/101-continual-rl-for-quadruped-robot-locomotion.md) | 17 | Изоляция параметров и разреженные подсети |
+| [076 · Progressive Neural Networks](../../reviews/076-progressive-neural-networks.md) | 18 | Изоляция параметров и разреженные подсети |
+| [094 · HyperMask: Adaptive Hypernetwork-based Masks for Continual Learning](../../reviews/094-hypermask.md) | 19 | Изоляция параметров и разреженные подсети |
+| [095 · Pooling-based gate networks for dynamic modular continual learning](../../reviews/095-pooling-based-gate-networks.md) | 20 | Изоляция параметров и разреженные подсети |
+| [099 · Parameter Merging with Gradient-Guided Supermasks in Online Continual Learning](../../reviews/099-parameter-merging-with-gradient-guided-supermasks-in-onli.md) | 21 | Изоляция параметров и разреженные подсети |
+| [213 · Lifelong Policy Gradient Learning of Factored Policies for Faster Training Without Forgetting](../../reviews/213-lifelong-policy-gradient-learning-of-factored-policies-f.md) | 22 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [065 · Continual Knowledge Adaptation for Reinforcement Learning](../../reviews/065-continual-knowledge-adaptation-for-reinforcement-learning.md) | 23 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [074 · SARAM: Sparse Adapter Allocation with Reuse and Merging for Lifelong Robot Learning](../../reviews/074-saram-sparse-adapter-allocation-with-reuse-and-merging-fo.md) | 24 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [122 · HTAC: Hierarchical Task-Aware Composition for Continual Offline Reinforcement Learning](../../reviews/122-htac-hierarchical-task-aware-composition.md) | 25 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [190 · Towards Efficient Transfer in Continual Reinforcement Learning through Mixture of Routers and Experts](../../reviews/190-towards-efficient-transfer-in-continual-reinforcement-lea.md) | 26 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [102 · Hierarchically structured task-agnostic continual learning](../../reviews/102-hierarchically-structured-task-agnostic-cl.md) | 27 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [125 · Autonomous Option Invention for Continual Hierarchical Reinforcement Learning and Planning](../../reviews/125-autonomous-option-invention-for-continual-hierarchical-rl.md) | 28 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [103 · ScaleMoE: Mixture-of-Experts for Scalable Continuous Control in Actor-Critic Reinforcement Learning](../../reviews/103-scalemoe-moe-for-actor-critic-rl.md) | 29 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [118 · Unsupervised Hierarchical Skill Discovery](../../reviews/118-unsupervised-hierarchical-skill-discovery.md) | 30 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [124 · Creating Multi-Level Skill Hierarchies in Reinforcement Learning](../../reviews/124-creating-multi-level-skill-hierarchies-in-rl.md) | 31 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [123 · Goal-Oriented Skill Abstraction for Offline Multi-Task Reinforcement Learning](../../reviews/123-go-skill.md) | 32 | Общие базисы, низкоранговые поправки и композиция экспертов |
+| [059 · Overcoming catastrophic forgetting in neural networks](../../reviews/059-overcoming-catastrophic-forgetting-in-neural-networks.md) | 33 | Регуляризация с учётом важности параметров |
+| [196 · Memory Aware Synapses: Learning what (not) to forget](../../reviews/196-memory-aware-synapses-learning-what-not-to-forget.md) | 34 | Регуляризация с учётом важности параметров |
+| [199 · Continual Learning Through Synaptic Intelligence](../../reviews/199-continual-learning-through-synaptic-intelligence.md) | 35 | Регуляризация с учётом важности параметров |
+| [198 · Progress & Compress: A scalable framework for continual learning](../../reviews/198-progress-compress-a-scalable-framework-for-continual-lear.md) | 36 | Регуляризация с учётом важности параметров |
+| [068 · Parameter-Level Soft-Masking for Continual Learning](../../reviews/068-parameter-level-soft-masking-for-continual-learning.md) | 37 | Регуляризация с учётом важности параметров |
+| [197 · Variational Continual Learning](../../reviews/197-variational-continual-learning.md) | 38 | Регуляризация с учётом важности параметров |
+| [224 · Where Does Forgetting Live in Actor-Critic? Component-Wise Diagnosis and Targeted Protection in Continual Reinforcement Learning](../../reviews/224-where-does-forgetting-live-in-actor-critic-component-wis.md) | 39 | Регуляризация с учётом важности параметров |
 | [212 · DisCoRL: Continual Reinforcement Learning via Policy Distillation](../../reviews/212-discorl-continual-reinforcement-learning-via-policy-dist.md) | 40 | Дистилляция и функциональная консолидация |
 | [063 · Disentangling Transfer in Continual Reinforcement Learning](../../reviews/063-disentangling-transfer-in-continual-reinforcement-learnin.md) | 41 | Дистилляция и функциональная консолидация |
 | [211 · Policy Consolidation for Continual Reinforcement Learning](../../reviews/211-policy-consolidation-for-continual-reinforcement-learnin.md) | 42 | Дистилляция и функциональная консолидация |
 | [100 · CIDER: Continual Interactive Distillation for Embodied Reinforcement Learning](../../reviews/100-cider-continual-interactive-distillation-for-embodied-rl.md) | 43 | Дистилляция и функциональная консолидация |
-| [202 · Experience Replay for Continual Learning](../../reviews/202-experience-replay-for-continual-learning.md) | 44 | Повтор опыта и смеси данных |
-| [061 · Replay-enhanced Continual Reinforcement Learning](../../reviews/061-replay-enhanced-continual-reinforcement-learning.md) | 45 | Повтор опыта и смеси данных |
-| [203 · C-NAV: Towards Self-Evolving Continual Object Navigation in Open World](../../reviews/203-c-nav-towards-self-evolving-continual-object-navigation-i.md) | 46 | Повтор опыта и смеси данных |
-| [127 · RIFAR: Reliability-Informed and Forgetting-Aware Replay for Continual Robot Learning with World-Action Models](../../reviews/127-rifar-reliability-informed-and-forgetting-aware-replay-fo.md) | 47 | Повтор опыта и смеси данных |
-| [222 · Policy Improvement-Guided Replay for Continual Reinforcement Learning](../../reviews/222-policy-improvement-guided-replay-for-continual-reinforce.md) | 48 | Повтор опыта и смеси данных |
-| [129 · CARES: Coverage-Aware Replay Exemplar Selection for Continual Learning](../../reviews/129-cares-coverage-aware-replay-exemplar-selection-for-contin.md) | 49 | Повтор опыта и смеси данных |
-| [130 · Online Label-Free Gradient Matching for Continual Language Model Training](../../reviews/130-olga-online-label-free-gradient-matching-for-continual-la.md) | 50 | Повтор опыта и смеси данных |
-| [098 · An Effective Dynamic Gradient Calibration Method for Continual Learning](../../reviews/098-dynamic-gradient-calibration.md) | 51 | Повтор опыта и смеси данных |
-| [220 · Statistical Context Detection for Deep Lifelong Reinforcement Learning](../../reviews/220-statistical-context-detection-for-deep-lifelong-reinforc.md) | 52 | Вывод контекста и выбор навыка |
-| [215 · Task-Agnostic Continual Reinforcement Learning: Gaining Insights and Overcoming Challenges](../../reviews/215-task-agnostic-continual-reinforcement-learning-gaining-i.md) | 53 | Вывод контекста и выбор навыка |
-| [053 · Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables](../../reviews/053-efficient-off-policy-meta-reinforcement-learning-via-prob.md) | 54 | Вывод контекста и выбор навыка |
-| [234 · VariBAD: A Very Good Method for Bayes-Adaptive Deep RL via Meta-Learning](../../reviews/234-varibad-a-very-good-method-for-bayes-adaptive-deep-rl-vi.md) | 55 | Вывод контекста и выбор навыка |
-| [028 · ARCADE: Adaptive Robot Control with Online Changepoint-Aware Bayesian Dynamics Learning](../../reviews/028-arcade-adaptive-robot-control-with-online-changepoint-awa.md) | 56 | Вывод контекста и выбор навыка |
-| [210 · Successor Features for Transfer in Reinforcement Learning](../../reviews/210-successor-features-for-transfer-in-reinforcement-learnin.md) | 57 | Структура награды, динамика и пластичность |
-| [217 · The Dormant Neuron Phenomenon in Deep Reinforcement Learning](../../reviews/217-the-dormant-neuron-phenomenon-in-deep-reinforcement-lear.md) | 58 | Структура награды, динамика и пластичность |
-| [204 · Parseval Regularization for Continual Reinforcement Learning](../../reviews/204-parseval-regularization-for-continual-reinforcement-learn.md) | 59 | Структура награды, динамика и пластичность |
-| [205 · Preserving Plasticity in Continual Learning via Dynamical Isometry](../../reviews/205-preserving-plasticity-in-continual-learning-via-dynamical.md) | 60 | Структура награды, динамика и пластичность |
-| [064 · Prevalence of Negative Transfer in Continual Reinforcement Learning: Analyses and a Simple Baseline](../../reviews/064-prevalence-of-negative-transfer-in-continual-reinforcemen.md) | 61 | Структура награды, динамика и пластичность |
-| [200 · Maintaining Plasticity in Continual Learning via Regenerative Regularization](../../reviews/200-maintaining-plasticity-in-continual-learning-via-regenera.md) | 62 | Восстановление пластичности |
-| [221 · Calibrated Partial Resets: Preventing Policy Collapse in Continual Reinforcement Learning](../../reviews/221-calibrated-partial-resets-preventing-policy-collapse-in.md) | 63 | Восстановление пластичности |
-| [219 · Maintaining Plasticity in Deep Continual Learning](../../reviews/219-maintaining-plasticity-in-deep-continual-learning.md) | 64 | Восстановление пластичности |
-| [218 · Loss of Plasticity in Continual Deep Reinforcement Learning](../../reviews/218-loss-of-plasticity-in-continual-deep-reinforcement-learn.md) | 65 | Восстановление пластичности |
-| [090 · Spectral Collapse Drives Loss of Plasticity in Deep Continual Learning](../../reviews/090-spectral-collapse-drives-loss-of-plasticity.md) | 66 | Восстановление пластичности |
-| [207 · Improving Deep Reinforcement Learning by Reducing the Chain Effect of Value and Policy Churn](../../reviews/207-improving-deep-reinforcement-learning-by-reducing-the-cha.md) | 67 | Восстановление пластичности |
-| [206 · Mitigating Plasticity Loss in Continual Reinforcement Learning by Reducing Churn](../../reviews/206-mitigating-plasticity-loss-in-continual-reinforcement-lea.md) | 68 | Восстановление пластичности |
-| [272 · Continual Deep Reinforcement Learning with Task-Agnostic Policy Distillation](../../reviews/272-tapd.md) | 69 | Комбинации механизмов continual RL |
-| [270 · Same State, Different Task: Continual Reinforcement Learning without Interference](../../reviews/270-owl.md) | 70 | Комбинации механизмов continual RL |
-| [275 · Continual Task Allocation in Meta-Policy Network via Sparse Prompting](../../reviews/275-cotasp.md) | 71 | Комбинации механизмов continual RL |
-| [276 · Learning to Modulate pre-trained Models in RL](../../reviews/276-l2m.md) | 72 | Комбинации механизмов continual RL |
-| [269 · Continual Policy Consolidation for Lifelong Robot Learning](../../reviews/269-cpc.md) | 73 | Комбинации механизмов continual RL |
-| [280 · Pseudo-rehearsal: Achieving deep reinforcement learning without catastrophic forgetting](../../reviews/280-repr.md) | 74 | Комбинации механизмов continual RL |
-| [281 · Model-Free Generative Replay for Lifelong Reinforcement Learning: Application to Starcraft-2](../../reviews/281-hidden-replay.md) | 75 | Комбинации механизмов continual RL |
-| [120 · Continual Visual Reinforcement Learning with A Life-Long World Model](../../reviews/120-continual-visual-reinforcement-learning-with-a-life-long.md) | 76 | Комбинации механизмов continual RL |
-| [274 · Knowledge Retention for Continual Model-Based Reinforcement Learning](../../reviews/274-drago.md) | 77 | Комбинации механизмов continual RL |
-| [271 · Modular Lifelong Reinforcement Learning via Neural Composition](../../reviews/271-modular-lifelong-rl.md) | 78 | Совмещение механизмов в одном цикле обучения |
-| [277 · Lifelong Incremental Reinforcement Learning with Online Bayesian Inference](../../reviews/277-llirl.md) | 79 | Что остаётся неизменным при смене маршрута |
-| [278 · Deep Reinforcement Learning amidst Lifelong Non-Stationarity](../../reviews/278-lilac.md) | 80 | Что остаётся неизменным при смене маршрута |
-| [279 · Block Contextual MDPs for Continual Learning](../../reviews/279-zeus.md) | 81 | Что остаётся неизменным при смене маршрута |
-| [119 · Continual Reinforcement Learning by Planning with Online World Models](../../reviews/119-continual-reinforcement-learning-by-planning-with-online.md) | 82 | Что сохраняет модель |
-| [011 · Learning Latent and Changing Dynamics in Real Non-Stationary Environments](../../reviews/011-learning-latent-and-changing-dynamics-in-real-non-station.md) | 83 | Что сохраняет модель |
-| [012 · Learning Hidden Transition for Nonstationary Environments With Multistep Tree Search](../../reviews/012-learning-hidden-transition-for-nonstationary-environments.md) | 84 | Что сохраняет модель |
-| [121 · The Effectiveness of World Models for Continual Reinforcement Learning](../../reviews/121-the-effectiveness-of-world-models-for-continual-reinforce.md) | 85 | Реальный опыт и воображаемые траектории |
-| [273 · Continual Learning Using World Models for Pseudo-Rehearsal](../../reviews/273-world-models-for-pseudo-rehearsal.md) | 86 | Комбинированные методы: модель мира как память и защита от забывания |
-| [007 · Self-adapting Robotic Agents through Online Continual Reinforcement Learning with World Model Feedback](../../reviews/007-self-adapting-robotic-agents-through-online-continual-rei.md) | 87 | Когда запускать обновление |
-| [008 · Reward-Free Continual Adaptation for Resilient Space Robots](../../reviews/008-reward-free-continual-adaptation-for-resilient-space-robo.md) | 88 | Когда запускать обновление |
+| [202 · Experience Replay for Continual Learning](../../reviews/202-experience-replay-for-continual-learning.md) | 44 | Повтор опыта и формирование обучающей выборки |
+| [061 · Replay-enhanced Continual Reinforcement Learning](../../reviews/061-replay-enhanced-continual-reinforcement-learning.md) | 45 | Повтор опыта и формирование обучающей выборки |
+| [203 · C-NAV: Towards Self-Evolving Continual Object Navigation in Open World](../../reviews/203-c-nav-towards-self-evolving-continual-object-navigation-i.md) | 46 | Повтор опыта и формирование обучающей выборки |
+| [127 · RIFAR: Reliability-Informed and Forgetting-Aware Replay for Continual Robot Learning with World-Action Models](../../reviews/127-rifar-reliability-informed-and-forgetting-aware-replay-fo.md) | 47 | Повтор опыта и формирование обучающей выборки |
+| [222 · Policy Improvement-Guided Replay for Continual Reinforcement Learning](../../reviews/222-policy-improvement-guided-replay-for-continual-reinforce.md) | 48 | Повтор опыта и формирование обучающей выборки |
+| [129 · CARES: Coverage-Aware Replay Exemplar Selection for Continual Learning](../../reviews/129-cares-coverage-aware-replay-exemplar-selection-for-contin.md) | 49 | Повтор опыта и формирование обучающей выборки |
+| [130 · Online Label-Free Gradient Matching for Continual Language Model Training](../../reviews/130-olga-online-label-free-gradient-matching-for-continual-la.md) | 50 | Повтор опыта и формирование обучающей выборки |
+| [098 · An Effective Dynamic Gradient Calibration Method for Continual Learning](../../reviews/098-dynamic-gradient-calibration.md) | 51 | Повтор опыта и формирование обучающей выборки |
+| [220 · Statistical Context Detection for Deep Lifelong Reinforcement Learning](../../reviews/220-statistical-context-detection-for-deep-lifelong-reinforc.md) | 52 | Оценка скрытого контекста и выбор навыка |
+| [215 · Task-Agnostic Continual Reinforcement Learning: Gaining Insights and Overcoming Challenges](../../reviews/215-task-agnostic-continual-reinforcement-learning-gaining-i.md) | 53 | Оценка скрытого контекста и выбор навыка |
+| [053 · Efficient Off-Policy Meta-Reinforcement Learning via Probabilistic Context Variables](../../reviews/053-efficient-off-policy-meta-reinforcement-learning-via-prob.md) | 54 | Оценка скрытого контекста и выбор навыка |
+| [234 · VariBAD: A Very Good Method for Bayes-Adaptive Deep RL via Meta-Learning](../../reviews/234-varibad-a-very-good-method-for-bayes-adaptive-deep-rl-vi.md) | 55 | Оценка скрытого контекста и выбор навыка |
+| [028 · ARCADE: Adaptive Robot Control with Online Changepoint-Aware Bayesian Dynamics Learning](../../reviews/028-arcade-adaptive-robot-control-with-online-changepoint-awa.md) | 56 | Оценка скрытого контекста и выбор навыка |
+| [210 · Successor Features for Transfer in Reinforcement Learning](../../reviews/210-successor-features-for-transfer-in-reinforcement-learnin.md) | 57 | Перенос при изменении награды и динамики |
+| [217 · The Dormant Neuron Phenomenon in Deep Reinforcement Learning](../../reviews/217-the-dormant-neuron-phenomenon-in-deep-reinforcement-lear.md) | 58 | Перенос при изменении награды и динамики |
+| [204 · Parseval Regularization for Continual Reinforcement Learning](../../reviews/204-parseval-regularization-for-continual-reinforcement-learn.md) | 59 | Перенос при изменении награды и динамики |
+| [205 · Preserving Plasticity in Continual Learning via Dynamical Isometry](../../reviews/205-preserving-plasticity-in-continual-learning-via-dynamical.md) | 60 | Перенос при изменении награды и динамики |
+| [064 · Prevalence of Negative Transfer in Continual Reinforcement Learning: Analyses and a Simple Baseline](../../reviews/064-prevalence-of-negative-transfer-in-continual-reinforcemen.md) | 61 | Перенос при изменении награды и динамики |
+| [200 · Maintaining Plasticity in Continual Learning via Regenerative Regularization](../../reviews/200-maintaining-plasticity-in-continual-learning-via-regenera.md) | 62 | Восстановление пластичности сети |
+| [221 · Calibrated Partial Resets: Preventing Policy Collapse in Continual Reinforcement Learning](../../reviews/221-calibrated-partial-resets-preventing-policy-collapse-in.md) | 63 | Восстановление пластичности сети |
+| [219 · Maintaining Plasticity in Deep Continual Learning](../../reviews/219-maintaining-plasticity-in-deep-continual-learning.md) | 64 | Восстановление пластичности сети |
+| [218 · Loss of Plasticity in Continual Deep Reinforcement Learning](../../reviews/218-loss-of-plasticity-in-continual-deep-reinforcement-learn.md) | 65 | Восстановление пластичности сети |
+| [090 · Spectral Collapse Drives Loss of Plasticity in Deep Continual Learning](../../reviews/090-spectral-collapse-drives-loss-of-plasticity.md) | 66 | Восстановление пластичности сети |
+| [207 · Improving Deep Reinforcement Learning by Reducing the Chain Effect of Value and Policy Churn](../../reviews/207-improving-deep-reinforcement-learning-by-reducing-the-cha.md) | 67 | Восстановление пластичности сети |
+| [206 · Mitigating Plasticity Loss in Continual Reinforcement Learning by Reducing Churn](../../reviews/206-mitigating-plasticity-loss-in-continual-reinforcement-lea.md) | 68 | Восстановление пластичности сети |
+| [272 · Continual Deep Reinforcement Learning with Task-Agnostic Policy Distillation](../../reviews/272-tapd.md) | 69 | Сочетания механизмов непрерывного обучения |
+| [270 · Same State, Different Task: Continual Reinforcement Learning without Interference](../../reviews/270-owl.md) | 70 | Сочетания механизмов непрерывного обучения |
+| [275 · Continual Task Allocation in Meta-Policy Network via Sparse Prompting](../../reviews/275-cotasp.md) | 71 | Сочетания механизмов непрерывного обучения |
+| [276 · Learning to Modulate pre-trained Models in RL](../../reviews/276-l2m.md) | 72 | Сочетания механизмов непрерывного обучения |
+| [269 · Continual Policy Consolidation for Lifelong Robot Learning](../../reviews/269-cpc.md) | 73 | Сочетания механизмов непрерывного обучения |
+| [280 · Pseudo-rehearsal: Achieving deep reinforcement learning without catastrophic forgetting](../../reviews/280-repr.md) | 74 | Сочетания механизмов непрерывного обучения |
+| [281 · Model-Free Generative Replay for Lifelong Reinforcement Learning: Application to Starcraft-2](../../reviews/281-hidden-replay.md) | 75 | Сочетания механизмов непрерывного обучения |
+| [120 · Continual Visual Reinforcement Learning with A Life-Long World Model](../../reviews/120-continual-visual-reinforcement-learning-with-a-life-long.md) | 76 | Сочетания механизмов непрерывного обучения |
+| [274 · Knowledge Retention for Continual Model-Based Reinforcement Learning](../../reviews/274-drago.md) | 77 | Сочетания механизмов непрерывного обучения |
+| [271 · Modular Lifelong Reinforcement Learning via Neural Composition](../../reviews/271-modular-lifelong-rl.md) | 78 | Совместное обучение и консолидация знаний |
+| [277 · Lifelong Incremental Reinforcement Learning with Online Bayesian Inference](../../reviews/277-llirl.md) | 79 | Маршрутизация и адаптация к контексту задачи |
+| [278 · Deep Reinforcement Learning amidst Lifelong Non-Stationarity](../../reviews/278-lilac.md) | 80 | Маршрутизация и адаптация к контексту задачи |
+| [279 · Block Contextual MDPs for Continual Learning](../../reviews/279-zeus.md) | 81 | Маршрутизация и адаптация к контексту задачи |
+| [119 · Continual Reinforcement Learning by Planning with Online World Models](../../reviews/119-continual-reinforcement-learning-by-planning-with-online.md) | 82 | Обучение модели переходов и планирование |
+| [011 · Learning Latent and Changing Dynamics in Real Non-Stationary Environments](../../reviews/011-learning-latent-and-changing-dynamics-in-real-non-station.md) | 83 | Обучение модели переходов и планирование |
+| [012 · Learning Hidden Transition for Nonstationary Environments With Multistep Tree Search](../../reviews/012-learning-hidden-transition-for-nonstationary-environments.md) | 84 | Обучение модели переходов и планирование |
+| [121 · The Effectiveness of World Models for Continual Reinforcement Learning](../../reviews/121-the-effectiveness-of-world-models-for-continual-reinforce.md) | 85 | Реальный опыт и моделируемые траектории |
+| [273 · Continual Learning Using World Models for Pseudo-Rehearsal](../../reviews/273-world-models-for-pseudo-rehearsal.md) | 86 | Генеративная память и сохранение навыков в моделях мира |
+| [007 · Self-adapting Robotic Agents through Online Continual Reinforcement Learning with World Model Feedback](../../reviews/007-self-adapting-robotic-agents-through-online-continual-rei.md) | 87 | Обнаружение изменений и обновление модели мира |
+| [008 · Reward-Free Continual Adaptation for Resilient Space Robots](../../reviews/008-reward-free-continual-adaptation-for-resilient-space-robo.md) | 88 | Обнаружение изменений и обновление модели мира |
 | [027 · Safe Continual Domain Adaptation after Sim2Real Transfer of Reinforcement Learning Policies in Robotics](../../reviews/027-safe-continual-domain-adaptation-after-sim2real-transfer.md) | 89 | Ограничения безопасности при смене режима |
 | [013 · On the Design of Safe Continual RL Methods for Control of Nonlinear Systems](../../reviews/013-on-the-design-of-safe-continual-reinforcement-learning-me.md) | 90 | Ограничения безопасности при смене режима |
 | [032 · Safe Continual Reinforcement Learning in Non-stationary Environments](../../reviews/032-safe-continual-reinforcement-learning-in-non-stationary-e.md) | 91 | Ограничения безопасности при смене режима |
-| [227 · A Tutorial on Meta-Reinforcement Learning](../../reviews/227-a-tutorial-on-meta-reinforcement-learning.md) | 92 | Meta-RL как механизм адаптации |
-| [230 · Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks](../../reviews/230-model-agnostic-meta-learning-for-fast-adaptation-of-deep.md) | 93 | Обновление параметров, памяти и контекста |
-| [228 · RL²: Fast Reinforcement Learning via Slow Reinforcement Learning](../../reviews/228-rl-fast-reinforcement-learning-via-slow-reinforcement-le.md) | 94 | Обновление параметров, памяти и контекста |
-| [057 · Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning](../../reviews/057-meta-world-a-benchmark-and-evaluation-for-multi-task-and.md) | 95 | Обновление параметров, памяти и контекста |
-| [237 · In-context Reinforcement Learning with Algorithm Distillation](../../reviews/237-in-context-reinforcement-learning-with-algorithm-distill.md) | 96 | Обновление параметров, памяти и контекста |
-| [232 · Some Considerations on Learning to Explore via Meta-Reinforcement Learning](../../reviews/232-some-considerations-on-learning-to-explore-via-meta-rein.md) | 97 | Кто выбирает данные адаптации |
-| [236 · Offline Meta-Reinforcement Learning with Advantage Weighting](../../reviews/236-offline-meta-reinforcement-learning-with-advantage-weigh.md) | 98 | Кто выбирает данные адаптации |
-| [241 · AMAGO-2: Breaking the Multi-Task Barrier in Meta-Reinforcement Learning with Transformers](../../reviews/241-amago-2-breaking-the-multi-task-barrier-in-meta-reinforc.md) | 99 | Кто выбирает данные адаптации |
-| [233 · Meta-Gradient Reinforcement Learning](../../reviews/233-meta-gradient-reinforcement-learning.md) | 100 | Кто выбирает данные адаптации |
-| [096 · Learning to learn without forgetting using attention](../../reviews/096-learning-to-learn-without-forgetting-using-attention.md) | 101 | Кто выбирает данные адаптации |
-| [244 · Learning to Adapt in Dynamic, Real-World Environments Through Meta-Reinforcement Learning](../../reviews/244-learning-to-adapt-in-dynamic-real-world-environments-thr.md) | 102 | Примеры на физических роботах |
-| [048 · RMA: Rapid Motor Adaptation for Legged Robots](../../reviews/048-rma-rapid-motor-adaptation-for-legged-robots.md) | 103 | Примеры на физических роботах |
-| [249 · (More) Efficient Reinforcement Learning via Posterior Sampling](../../reviews/249-more-efficient-reinforcement-learning-via-posterior-samp.md) | 104 | От неопределённости к информативному действию |
-| [251 · Deep Exploration via Bootstrapped DQN](../../reviews/251-deep-exploration-via-bootstrapped-dqn.md) | 105 | От неопределённости к информативному действию |
-| [231 · Meta-Reinforcement Learning of Structured Exploration Strategies](../../reviews/231-meta-reinforcement-learning-of-structured-exploration-st.md) | 106 | От неопределённости к информативному действию |
-| [235 · Decoupling Exploration and Exploitation for Meta-Reinforcement Learning without Sacrifices](../../reviews/235-decoupling-exploration-and-exploitation-for-meta-reinfor.md) | 107 | От неопределённости к информативному действию |
-| [216 · Reactive Exploration to Cope with Non-Stationarity in Lifelong Reinforcement Learning](../../reviews/216-reactive-exploration-to-cope-with-non-stationarity-in-li.md) | 108 | От неопределённости к информативному действию |
-| [257 · Exploration by Random Network Distillation](../../reviews/257-exploration-by-random-network-distillation.md) | 109 | Новизна, покрытие и первая успешная траектория |
-| [258 · Self-Supervised Exploration via Disagreement](../../reviews/258-self-supervised-exploration-via-disagreement.md) | 110 | Новизна, покрытие и первая успешная траектория |
-| [252 · VIME: Variational Information Maximizing Exploration](../../reviews/252-vime-variational-information-maximizing-exploration.md) | 111 | Новизна, покрытие и первая успешная траектория |
-| [260 · Never Give Up: Learning Directed Exploration Strategies](../../reviews/260-never-give-up-learning-directed-exploration-strategies.md) | 112 | Новизна, покрытие и первая успешная траектория |
-| [256 · Diversity is All You Need: Learning Skills without a Reward Function](../../reviews/256-diversity-is-all-you-need-learning-skills-without-a-rewa.md) | 113 | Новизна, покрытие и первая успешная траектория |
-| [261 · Reward-Free Exploration for Reinforcement Learning](../../reviews/261-reward-free-exploration-for-reinforcement-learning.md) | 114 | Новизна, покрытие и первая успешная траектория |
-| [264 · Planning to Explore via Self-Supervised World Models](../../reviews/264-planning-to-explore-via-self-supervised-world-models.md) | 115 | Новизна, покрытие и первая успешная траектория |
-| [265 · URLB: Unsupervised Reinforcement Learning Benchmark](../../reviews/265-urlb-unsupervised-reinforcement-learning-benchmark.md) | 116 | Новизна, покрытие и первая успешная траектория |
-| [268 · Hindsight Experience Replay](../../reviews/268-hindsight-experience-replay.md) | 117 | Новизна, покрытие и первая успешная траектория |
-| [263 · First return, then explore](../../reviews/263-first-return-then-explore.md) | 118 | Новизна, покрытие и первая успешная траектория |
+| [227 · A Tutorial on Meta-Reinforcement Learning](../../reviews/227-a-tutorial-on-meta-reinforcement-learning.md) | 92 | Метаобучение с подкреплением и адаптация к новым задачам |
+| [230 · Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks](../../reviews/230-model-agnostic-meta-learning-for-fast-adaptation-of-deep.md) | 93 | Адаптация параметров, памяти и представления контекста |
+| [228 · RL²: Fast Reinforcement Learning via Slow Reinforcement Learning](../../reviews/228-rl-fast-reinforcement-learning-via-slow-reinforcement-le.md) | 94 | Адаптация параметров, памяти и представления контекста |
+| [057 · Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning](../../reviews/057-meta-world-a-benchmark-and-evaluation-for-multi-task-and.md) | 95 | Адаптация параметров, памяти и представления контекста |
+| [237 · In-context Reinforcement Learning with Algorithm Distillation](../../reviews/237-in-context-reinforcement-learning-with-algorithm-distill.md) | 96 | Адаптация параметров, памяти и представления контекста |
+| [232 · Some Considerations on Learning to Explore via Meta-Reinforcement Learning](../../reviews/232-some-considerations-on-learning-to-explore-via-meta-rein.md) | 97 | Влияние политики на сбор данных для адаптации |
+| [236 · Offline Meta-Reinforcement Learning with Advantage Weighting](../../reviews/236-offline-meta-reinforcement-learning-with-advantage-weigh.md) | 98 | Влияние политики на сбор данных для адаптации |
+| [241 · AMAGO-2: Breaking the Multi-Task Barrier in Meta-Reinforcement Learning with Transformers](../../reviews/241-amago-2-breaking-the-multi-task-barrier-in-meta-reinforc.md) | 99 | Влияние политики на сбор данных для адаптации |
+| [233 · Meta-Gradient Reinforcement Learning](../../reviews/233-meta-gradient-reinforcement-learning.md) | 100 | Влияние политики на сбор данных для адаптации |
+| [096 · Learning to learn without forgetting using attention](../../reviews/096-learning-to-learn-without-forgetting-using-attention.md) | 101 | Влияние политики на сбор данных для адаптации |
+| [244 · Learning to Adapt in Dynamic, Real-World Environments Through Meta-Reinforcement Learning](../../reviews/244-learning-to-adapt-in-dynamic-real-world-environments-thr.md) | 102 | Адаптация на физических роботах |
+| [048 · RMA: Rapid Motor Adaptation for Legged Robots](../../reviews/048-rma-rapid-motor-adaptation-for-legged-robots.md) | 103 | Адаптация на физических роботах |
+| [249 · (More) Efficient Reinforcement Learning via Posterior Sampling](../../reviews/249-more-efficient-reinforcement-learning-via-posterior-samp.md) | 104 | Неопределённость модели и выбор информативных действий |
+| [251 · Deep Exploration via Bootstrapped DQN](../../reviews/251-deep-exploration-via-bootstrapped-dqn.md) | 105 | Неопределённость модели и выбор информативных действий |
+| [231 · Meta-Reinforcement Learning of Structured Exploration Strategies](../../reviews/231-meta-reinforcement-learning-of-structured-exploration-st.md) | 106 | Неопределённость модели и выбор информативных действий |
+| [235 · Decoupling Exploration and Exploitation for Meta-Reinforcement Learning without Sacrifices](../../reviews/235-decoupling-exploration-and-exploitation-for-meta-reinfor.md) | 107 | Неопределённость модели и выбор информативных действий |
+| [216 · Reactive Exploration to Cope with Non-Stationarity in Lifelong Reinforcement Learning](../../reviews/216-reactive-exploration-to-cope-with-non-stationarity-in-li.md) | 108 | Неопределённость модели и выбор информативных действий |
+| [257 · Exploration by Random Network Distillation](../../reviews/257-exploration-by-random-network-distillation.md) | 109 | Новизна состояний, покрытие среды и редкие награды |
+| [258 · Self-Supervised Exploration via Disagreement](../../reviews/258-self-supervised-exploration-via-disagreement.md) | 110 | Новизна состояний, покрытие среды и редкие награды |
+| [252 · VIME: Variational Information Maximizing Exploration](../../reviews/252-vime-variational-information-maximizing-exploration.md) | 111 | Новизна состояний, покрытие среды и редкие награды |
+| [260 · Never Give Up: Learning Directed Exploration Strategies](../../reviews/260-never-give-up-learning-directed-exploration-strategies.md) | 112 | Новизна состояний, покрытие среды и редкие награды |
+| [256 · Diversity is All You Need: Learning Skills without a Reward Function](../../reviews/256-diversity-is-all-you-need-learning-skills-without-a-rewa.md) | 113 | Новизна состояний, покрытие среды и редкие награды |
+| [261 · Reward-Free Exploration for Reinforcement Learning](../../reviews/261-reward-free-exploration-for-reinforcement-learning.md) | 114 | Новизна состояний, покрытие среды и редкие награды |
+| [264 · Planning to Explore via Self-Supervised World Models](../../reviews/264-planning-to-explore-via-self-supervised-world-models.md) | 115 | Новизна состояний, покрытие среды и редкие награды |
+| [265 · URLB: Unsupervised Reinforcement Learning Benchmark](../../reviews/265-urlb-unsupervised-reinforcement-learning-benchmark.md) | 116 | Новизна состояний, покрытие среды и редкие награды |
+| [268 · Hindsight Experience Replay](../../reviews/268-hindsight-experience-replay.md) | 117 | Новизна состояний, покрытие среды и редкие награды |
+| [263 · First return, then explore](../../reviews/263-first-return-then-explore.md) | 118 | Новизна состояний, покрытие среды и редкие награды |
 
 ## Смежные механизмы обучения и переноса (40)
 

@@ -2,22 +2,22 @@
 
 **[Читать обзор Continual RL в PDF](manuscripts/continual-rl/main.pdf)** · [Исходники и сборка](manuscripts/continual-rl/README.md) · [Оглавление библиотеки](Оглавление.md)
 
-В центре обзора один вопрос. Как отличить сохранение навыка от способности заново определить задачу и быстро адаптироваться? В статье сопоставлены механизмы, доступная агенту информация, среды и результаты. Версия от 25 декабря 2026 года занимает 44 страницы в одну колонку и цитирует 118 источников.
+В обзоре разграничены сохранение навыка, повторное распознавание задачи и быстрая адаптация. В статье сопоставлены механизмы, доступная агенту информация, среды и результаты. Версия от 25 декабря 2026 года занимает 45 страниц в одну колонку и цитирует 118 источников.
 
-[Объём проверки 118 источников](manuscripts/continual-rl/verification.md) · [Схемы на первой странице](manuscripts/continual-rl/main.pdf#page=1)
+[Объём проверки 118 источников](manuscripts/continual-rl/verification.md) · [Оглавление и схемы](manuscripts/continual-rl/main.pdf#page=2)
 
 [Учебные примеры](manuscripts/continual-rl/README.md) · [Графики SWOKS](manuscripts/continual-rl/main.pdf#page=19) · [Карточка SWOKS](reviews/220-statistical-context-detection-for-deep-lifelong-reinforc.md)
 
 ## Навигация по статье
 
-| Что посмотреть | Страницы PDF | Дополнительные материалы |
+| Тема | Страницы PDF | Дополнительные материалы |
 |---|---|---|
-| Постановка, забывание и перенос | [1–5](manuscripts/continual-rl/main.pdf#page=1) | [Карта проверок и первичные таблицы](manuscripts/continual-rl/evidence.md) |
-| Маски, регуляризация, дистилляция, повтор опыта и контекст | [5–23](manuscripts/continual-rl/main.pdf#page=5) | [Связь карточек с библиографией](manuscripts/continual-rl/coverage.md) |
-| Комбинации методов и вклад компонентов | [23–29](manuscripts/continual-rl/main.pdf#page=23) | [27 работ](manuscripts/continual-rl/combinations.md) · [Как отбирались публикации](manuscripts/continual-rl/search.md) |
-| Модели мира и безопасность | [29–34](manuscripts/continual-rl/main.pdf#page=29) | [Генеративная память и защита от забывания](manuscripts/continual-rl/hybrids.md) |
-| Meta-RL и исследование среды | [34–40](manuscripts/continual-rl/main.pdf#page=34) | [Карта направлений](RL-2026.md) |
-| Выводы и литература | [40–44](manuscripts/continual-rl/main.pdf#page=40) | [BibTeX](manuscripts/continual-rl/references.bib) |
+| Постановка, забывание и перенос | [1–6](manuscripts/continual-rl/main.pdf#page=1) | [Карта проверок и первичные таблицы](manuscripts/continual-rl/evidence.md) |
+| Маски, регуляризация, дистилляция, повтор опыта и контекст | [6–24](manuscripts/continual-rl/main.pdf#page=6) | [Связь карточек с библиографией](manuscripts/continual-rl/coverage.md) |
+| Комбинации методов и вклад компонентов | [24–30](manuscripts/continual-rl/main.pdf#page=24) | [27 работ](manuscripts/continual-rl/combinations.md) · [Как отбирались публикации](manuscripts/continual-rl/search.md) |
+| Модели мира и безопасность | [30–35](manuscripts/continual-rl/main.pdf#page=30) | [Генеративная память и защита от забывания](manuscripts/continual-rl/hybrids.md) |
+| Meta-RL и исследование среды | [35–41](manuscripts/continual-rl/main.pdf#page=35) | [Карта направлений](RL-2026.md) |
+| Выводы и литература | [41–45](manuscripts/continual-rl/main.pdf#page=41) | [BibTeX](manuscripts/continual-rl/references.bib) |
 
 Номера страниц относятся к скачанному PDF. Просмотрщик GitHub может открыть документ с первой страницы.
 
